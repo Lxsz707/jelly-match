@@ -42,6 +42,7 @@
       iosNoteSite: '📱 أضف اللعبة للشاشة الرئيسية (زر المشاركة ثم «إضافة إلى الشاشة الرئيسية») عشان يثبت حفظك، واحتفظ بكود حفظك احتياط.',
       iosNote: '📱 على الآيفون ممكن ينمسح تقدمك لما تقفل اللعبة. انسخ كود حفظك واحتفظ فيه في الملاحظات.', copySave: '📋 انسخ كود الحفظ', saveCopiedLong: 'انسخ الكود ✅ الصقه في الملاحظات أو أرسله لنفسك',
       restoreT: 'لعبت قبل؟ 👋', restoreP: 'إذا عندك كود حفظ من قبل، الصقه هنا ويرجع تقدمك كامل.', restoreBtn: 'استرجع تقدمي', newBtn: 'أول مرة ألعب',
+      install: '📲 حطها على شاشتك مثل التطبيق', installT: 'حط اللعبة على شاشتك 📲', iosS1: 'افتح الرابط في Safari (المتصفح الأزرق).', iosS2: 'اضغط زر المشاركة تحت:', iosS3: 'انزل واختر «إضافة إلى الشاشة الرئيسية».', iosS4: 'اضغط «إضافة» فوق، وتطلع أيقونة الجيلي على شاشتك.', andS1: 'اضغط النقاط الثلاث ⋮ فوق في كروم.', andS2: 'اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».', andS3: 'اضغط «تثبيت»، وتطلع أيقونة الجيلي على شاشتك.', installWhy: 'كذا تفتح اللعبة بملء الشاشة، وحفظك يثبت أكثر.', gotIt: 'تمام', installed: 'انضافت اللعبة لشاشتك 🎉',
       saveCode: 'كود الحفظ', saveTitle: 'كود حفظ التقدم', saveHint: 'انسخ الكود واحتفظ فيه. لو ضاع تقدمك، الصقه هنا واضغط استرجاع.', saveLoad: 'استرجاع', saveCopied: 'اننسخ الكود', saveBad: 'الكود غير صحيح', saveLoaded: 'رجع تقدمك',
       bombLose: 'انفجرت قنبلة العداد! جرب مرة ثانية.', stuck: 'ما ينحرك',
       tip_jelly: 'الجيلي تحت القطع: طابق فوقه عشان ينكسر.', tip_blk: 'المربعات المغلفة ثابتة: طابق جنبها أو فجّرها وتنكسر طبقة طبقة.',
@@ -104,6 +105,7 @@
       iosNoteSite: '📱 Add the game to your home screen (Share, then “Add to Home Screen”) so your progress stays, and keep your save code as a backup.',
       iosNote: '📱 On iPhone your progress can be wiped when you close the game. Copy your save code and keep it in your notes.', copySave: '📋 Copy save code', saveCopiedLong: 'Code copied ✅ paste it in your notes or send it to yourself',
       restoreT: 'Played before? 👋', restoreP: 'If you have a save code, paste it here and all your progress comes back.', restoreBtn: 'Restore my progress', newBtn: 'First time playing',
+      install: '📲 Add it to your home screen', installT: 'Put the game on your home screen 📲', iosS1: 'Open the link in Safari.', iosS2: 'Tap the Share button at the bottom:', iosS3: 'Scroll down and choose “Add to Home Screen”.', iosS4: 'Tap “Add” and the jelly icon appears on your home screen.', andS1: 'Tap the three dots ⋮ at the top of Chrome.', andS2: 'Choose “Add to Home screen” or “Install app”.', andS3: 'Tap “Install” and the jelly icon appears on your home screen.', installWhy: 'The game then opens full screen and your progress stays safer.', gotIt: 'Got it', installed: 'The game is on your home screen 🎉',
       saveCode: 'Save code', saveTitle: 'Progress save code', saveHint: 'Copy the code and keep it. If your progress is lost, paste it here and press Restore.', saveLoad: 'Restore', saveCopied: 'Code copied', saveBad: 'Invalid code', saveLoaded: 'Progress restored',
       bombLose: 'A countdown bomb went off! Try again.', stuck: 'It will not move',
       tip_jelly: 'Jelly sits under the pieces: match on top of it to crack it.', tip_blk: 'Wrapped blocks stay put: match next to them or blast them, one layer at a time.',
@@ -1330,6 +1332,16 @@
     try { if (document.execCommand('copy')) toast(L().saveCopiedLong, 3200); } catch (e) {}
   }
   $$('.savenote .btn').forEach((b) => b.addEventListener('click', copySave));
+  // "add to home screen": on the game's own site only, and not when it is already opened from the home screen
+  let installEvt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; });
+  window.addEventListener('appinstalled', () => { $('installRow').hidden = true; toast(L().installed, 2600); });
+  if (ON_OWN_SITE && !HOME_APP) $('installRow').hidden = false;
+  $('btnInstall').addEventListener('click', async () => {
+    if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; } // Android Chrome: the real install sheet
+    $('instIOS').hidden = !APPLE; $('instAnd').hidden = APPLE; $('installOverlay').classList.add('show');
+  });
+  $('installClose').addEventListener('click', () => $('installOverlay').classList.remove('show'));
   if (ON_OWN_SITE) $$('.savenote span').forEach((el) => { el.dataset.i18n = 'iosNoteSite'; });
   function restoreFrom(txt) {
     try { const o = decode(txt); if (!o || typeof o !== 'object' || !o.best) throw 0; save = Object.assign({ best: {}, restored: {}, paid: {}, lang: 'ar', sound: true, cur: 0, bg: 'navy', skin: 'mine' }, o); save.stats = save.stats || { played: 0, won: 0, lost: 0 }; persist(); toast(L().saveLoaded); setTimeout(() => location.reload(), 700); return true; }

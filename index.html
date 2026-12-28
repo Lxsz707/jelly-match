@@ -129,6 +129,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 <div class="crow"><img class="mascot" id="mCity" src="img/mascot_happy.webp" alt=""><div class="bubble" id="bubble"></div></div>
 <div class="playrow" style="gap:10px"><button class="btn main" id="btnPlay"></button><button class="btn" id="btnCustom" hidden></button></div>
 <div class="playrow" style="gap:10px"><button class="btn rushbtn" id="btnRush"></button><button class="btn" id="btnMissions"><span data-i18n="missions"></span><i class="badge" id="msBadge" hidden></i></button></div>
+<div class="playrow" id="installRow" hidden><button class="btn main" id="btnInstall" data-i18n="install" style="font-size:17px"></button></div>
 <div class="playrow" style="gap:10px"><button class="btn" id="btnFb" data-i18n="fb"></button><button class="btn" id="btnSave" data-i18n="saveCode"></button><a class="btn snap" id="btnSnap" href="https://www.snapchat.com/add/hoki_sa?share_id=IaDnxtZ3ZGE&locale=en-US" target="_blank" rel="noopener" aria-label="Snapchat"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.5c2.6 0 4.6 1.9 4.6 4.7v2.2c.5.3 1.2.4 1.7.4.5 0 .8.4.6.8-.3.7-1.4 1-2 1.2.3 1.1 1.2 2.4 3 3 .4.2.4.7 0 .9-.7.3-1.6.5-2.1.7-.1.5-.3 1-.7 1-.6 0-1.3-.3-2.1-.3-1.3 0-1.6 1.6-3 1.6s-1.7-1.6-3-1.6c-.8 0-1.5.3-2.1.3-.4 0-.6-.5-.7-1-.5-.2-1.4-.4-2.1-.7-.4-.2-.4-.7 0-.9 1.8-.6 2.7-1.9 3-3-.6-.2-1.7-.5-2-1.2-.2-.4.1-.8.6-.8.5 0 1.2-.1 1.7-.4V7.2c0-2.8 2-4.7 4.6-4.7z"/></svg></a></div>
 </section>
 
@@ -267,6 +268,7 @@ body.rush .starrule{font-size:14px}
 .rtop{display:grid;gap:3px;margin:4px 0 12px;font-size:14px}
 .rtop div{display:flex;justify-content:space-between;background:#f3f6ff;border-radius:10px;padding:2px 10px}
 .rtop div.me{background:#fff0bf;font-weight:800}
+.inststeps{margin:8px 0 10px;padding-inline-start:22px;line-height:1.55;font-weight:700;font-size:15px}.inststeps li{margin:6px 0}
 .savenote{background:#fff4d6;border:2px dashed #f0b43c;border-radius:14px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink)}
 .savenote .btn{display:block;width:100%;margin-top:6px;font-size:16px;padding:8px 10px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 20px;background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;z-index:60;max-width:90vw;text-align:center}
@@ -325,8 +327,16 @@ body.rush .starrule{font-size:14px}
   <h2 data-i18n="custom" style="text-align:center"></h2><p data-i18n="customSub" style="text-align:center"></p>
   <h3 data-i18n="skinTitle"></h3><div class="swatch" id="skinList"></div>
   <h3 data-i18n="audioTitle"></h3><div class="swatch" id="audioList"></div>
-  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v54</p>
+  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v55</p>
   <div class="row"><button class="btn main" id="customClose" data-i18n="close"></button></div>
+</div></div>
+<div class="overlay" id="installOverlay"><div class="card" style="text-align:start">
+  <div style="text-align:center"><img src="img/sp_rainbow.webp" alt="" style="width:64px;height:64px;display:none" id="instIcon"></div>
+  <h2 data-i18n="installT" style="text-align:center"></h2>
+  <ol class="inststeps" id="instIOS"><li data-i18n="iosS1"></li><li><span data-i18n="iosS2"></span> <svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="#2f7cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="#2f7cf6" stroke-width="2.2" stroke-linecap="round"/></svg></li><li data-i18n="iosS3"></li><li data-i18n="iosS4"></li></ol>
+  <ol class="inststeps" id="instAnd"><li data-i18n="andS1"></li><li data-i18n="andS2"></li><li data-i18n="andS3"></li></ol>
+  <p data-i18n="installWhy" style="font-size:13.5px;opacity:.8"></p>
+  <button class="btn main" id="installClose" data-i18n="gotIt" style="width:100%"></button>
 </div></div>
 <div class="overlay" id="restoreOverlay"><div class="card fbcard">
   <h2 data-i18n="restoreT"></h2><p data-i18n="restoreP"></p>
@@ -369,9 +379,9 @@ body.rush .starrule{font-size:14px}
 </style>
 <div class="toast" id="toast"></div>
 
-<script src="core.js?v=1798600000"></script>
-<script src="levels.js?v=1798600000"></script>
-<script src="fx.js?v=1798600000"></script>
-<script src="game.js?v=1798600000"></script>
+<script src="core.js?v=1798610000"></script>
+<script src="levels.js?v=1798610000"></script>
+<script src="fx.js?v=1798610000"></script>
+<script src="game.js?v=1798610000"></script>
 </body>
 </html>

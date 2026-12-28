@@ -176,7 +176,7 @@
   const L = () => T[save.lang];
   const earned = () => Object.values(save.best).reduce((a, b) => a + b, 0);
   const spent = () => BUILD.reduce((a, id) => a + (save.restored[id] ? (save.paid && save.paid[id] !== undefined ? save.paid[id] : OLD_COST[id]) : 0), 0);
-  const diffOf = (i) => (i >= LEVELS.length ? ((i - LEVELS.length) % 10 < 5 ? 2 : 3) : i < 10 ? 0 : i < 20 ? 1 : i < 25 ? 2 : i < 30 ? 3 : i < 35 ? 2 : i < 40 ? 3 : i < 45 ? 2 : 3);
+  const diffOf = (i) => (i >= LEVELS.length ? ((i - LEVELS.length) % 10 < 5 ? 2 : 3) : i >= 50 ? ([64, 74, 84, 94].includes(i) ? 0 : (i + 1) % 10 === 0 ? 3 : (i + 1) % 10 >= 7 || (i + 1) % 10 === 5 ? 2 : 1) : i < 10 ? 0 : i < 20 ? 1 : i < 25 ? 2 : i < 30 ? 3 : i < 35 ? 2 : i < 40 ? 3 : i < 45 ? 2 : 3);
   const DIFF_COLORS = ['#2fb56a', '#3b82f6', '#f08a1c', '#e0264a'];
   const diffBadge = (i) => '<span class="dbadge" style="background:' + DIFF_COLORS[diffOf(i)] + '">' + L().diff[diffOf(i)] + '</span>';
   const BOOST = { moves: 20, shuffle: 10, power: 20 }; // paid in coins; stars only rebuild the town
@@ -187,7 +187,7 @@
   const mirror = (a) => a.map((row) => row.split('').reverse().join(''));
   function lvDef(i) {
     if (i < BASE_N) return LEVELS[i];
-    const k = i - BASE_N, round = Math.floor(k / 40) + 1, src = LEVELS[10 + ((k * 7) % 40)];
+    const span = BASE_N - 10, k = i - BASE_N, round = Math.floor(k / span) + 1, src = LEVELS[10 + ((k * 7) % span)]; // remixes of levels 11..BASE_N
     const d = JSON.parse(JSON.stringify(src)); delete d.tip;
     let seed = (i * 9301 + 49297) % 2147483647; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const perm = [0, 1, 2, 3, 4]; for (let j = 4; j > 0; j--) { const q = Math.floor(rnd() * (j + 1)); [perm[j], perm[q]] = [perm[q], perm[j]]; }
@@ -1251,6 +1251,12 @@
     const all = g.querySelectorAll('button:not(:disabled)'); if (all.length) all[all.length - 1].scrollIntoView({ block: 'center' });
   });
   $('btnClose').addEventListener('click', () => $('levelOverlay').classList.remove('show'));
+  // the level list is hidden from players (no "how far is the end" feeling). Owner's way in: tap the town name 5 times quickly
+  let secretTaps = 0, secretT = 0;
+  document.querySelector('#city .ttl .name').addEventListener('click', () => {
+    const now = Date.now(); secretTaps = now - secretT < 700 ? secretTaps + 1 : 1; secretT = now;
+    if (secretTaps >= 5) { secretTaps = 0; $('btnLevels').click(); }
+  });
 
   /* ---------------- customize ---------------- */
   $('btnSkip').addEventListener('click', () => { finaleSkip = true; $('btnSkip').hidden = true; });

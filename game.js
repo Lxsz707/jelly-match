@@ -854,6 +854,26 @@
     await afterTurn();
   }
 
+  /* watchdog: if a turn ever hangs (the board stops mid-fall and takes no moves), finish the pending
+     animations; if that is not enough, redraw the board from the game state and hand control back */
+  let busySince = 0, kicked = false;
+  setInterval(() => {
+    const live = state && !state.over && !state.ending && !state.timeUp && busy && !coach && document.visibilityState === 'visible' && $('game').classList.contains('on') && (state.rush || !goalDone());
+    if (!live) { busySince = 0; kicked = false; return; }
+    const now = performance.now();
+    if (!busySince) { busySince = now; return; }
+    if (now - busySince > 9000 && !kicked) { kicked = true; stage.flush(); return; }
+    if (now - busySince > 13000) {
+      busySince = 0; kicked = false;
+      try {
+        stage.reset();
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p) stage.add(p, r, c); }
+        dropAll(M.gravity(board, state.lv.col));
+      } catch (e) {}
+      busy = false; renderHud(); armHint();
+    }
+  }, 1000);
+
   async function cascade(info) {
     let chain = 1;
     while (info) {

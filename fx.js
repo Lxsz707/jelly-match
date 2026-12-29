@@ -252,6 +252,8 @@
   // picture pieces (the 'mine' skin): loaded once, drawn instead of the vector gems when ready
   const SKIN_IMG = []; let skinReady = false; const skinWait = [];
   const SP_IMG = {}; let spReady = false;
+  // errors inside the animation loop are kept (for checking) instead of freezing the board
+  const fxErr = (e) => { try { const l = (window.__fxErrs = window.__fxErrs || []); if (l.length < 30) l.push(String(e && (e.stack || e.message) || e)); console.error('[fx]', e); } catch (x) {} };
   function loadSkinImgs(base, cb) {
     if (skinReady) { if (cb) cb(); return; }
     if (cb) skinWait.push(cb);
@@ -365,9 +367,9 @@
         if (!this.running) return;
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        this.update(dt);
-        this.draw();
-        requestAnimationFrame(loop);
+        requestAnimationFrame(loop); // schedule first: one bad frame must never stop the game
+        try { this.update(dt); } catch (e) { fxErr(e); }
+        try { this.draw(); } catch (e) { fxErr(e); }
       };
       requestAnimationFrame(loop);
     }
@@ -392,18 +394,18 @@
       for (let i = this.timers.length - 1; i >= 0; i--) {
         const t = this.timers[i];
         t.t -= dt;
-        if (t.t <= 0) { this.timers.splice(i, 1); t.fn(); }
+        if (t.t <= 0) { this.timers.splice(i, 1); try { t.fn(); } catch (e) { fxErr(e); } }
       }
       const done = [];
       for (let i = this.anims.length - 1; i >= 0; i--) {
         const a = this.anims[i];
         a.t += dt;
         if (a.t < 0) continue;
-        const p = Math.min(1, a.t / a.dur);
-        a.fn(p);
+        let p = Math.min(1, a.t / a.dur);
+        try { a.fn(p); } catch (e) { fxErr(e); p = 1; } // a broken animation ends at once, so nothing waits on it forever
         if (p >= 1) { this.anims.splice(i, 1); if (a.done) done.push(a.done); }
       }
-      done.forEach((f) => f());
+      done.forEach((f) => { try { f(); } catch (e) { fxErr(e); } });
       for (let i = this.fxs.length - 1; i >= 0; i--) { const f = this.fxs[i]; f.t += dt; if (f.t >= f.life) this.fxs.splice(i, 1); }
       const g = this.cell * 30;
       for (let i = this.parts.length - 1; i >= 0; i--) {
@@ -426,9 +428,9 @@
     // finish every running animation at once (used when a level is restarted)
     flush() {
       const a = this.anims; this.anims = [];
-      a.forEach((x) => { x.fn(1); if (x.done) x.done(); });
+      a.forEach((x) => { try { x.fn(1); } catch (e) { fxErr(e); } try { if (x.done) x.done(); } catch (e) { fxErr(e); } });
       const t = this.timers; this.timers = [];
-      t.forEach((x) => x.fn());
+      t.forEach((x) => { try { x.fn(); } catch (e) { fxErr(e); } });
     }
 
     /* ---------- sprites ---------- */
@@ -459,7 +461,7 @@
       s.sx = s.sy = 0.05;
       return this.tween(s, { sx: 1, sy: 1 }, 320, 'outBack', delayMs);
     }
-    get(p) { return this.sprites.get(p.id); }
+    get(p) { return p ? this.sprites.get(p.id) : undefined; } // empty cells (holes in shaped boards) have no sprite
     center(r, c) { return [(c + 0.5) * this.cell, (r + 0.5) * this.cell]; }
     moveTo(p, r, c, ms = 170) {
       const s = this.get(p); if (!s) return Promise.resolve();
@@ -645,11 +647,12 @@
       }
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 0, r * 8 + c + 1); }
       const list = [...this.sprites.values()];
-      list.filter((s) => s.z === 0).forEach((s) => this.drawSprite(s));
-      list.filter((s) => s.z > 0).sort((a, b) => a.z - b.z).forEach((s) => this.drawSprite(s));
+      const dsp = (s) => { ctx.save(); try { this.drawSprite(s); } catch (e) { fxErr(e); } ctx.restore(); };
+      list.filter((s) => s.z === 0).forEach(dsp);
+      list.filter((s) => s.z > 0).sort((a, b) => a.z - b.z).forEach(dsp);
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 1, r * 8 + c + 1); }
       ctx.restore();
-      for (const f of this.fxs) { if (f.t < 0) continue; f.draw(ctx, f.t / f.life); }
+      for (const f of this.fxs) { if (f.t < 0) continue; ctx.save(); try { f.draw(ctx, f.t / f.life); } catch (e) { fxErr(e); f.t = f.life; } ctx.restore(); }
       this.drawParts();
       ctx.restore();
     }

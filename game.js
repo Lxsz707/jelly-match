@@ -501,7 +501,7 @@
 
   function flyTo(sprite, goalIdx, color) {
     const wr = $('boardwrap').getBoundingClientRect(), chip = chipEl(goalIdx);
-    const done = () => { if (state) { state.shown[goalIdx] = Math.min(state.lv.g[goalIdx].n, state.got[goalIdx]); updateChip(goalIdx); } };
+    const done = () => { if (state && state.lv.g[goalIdx]) { state.shown[goalIdx] = Math.min(state.lv.g[goalIdx].n, state.got[goalIdx]); updateChip(goalIdx); } };
     if (!chip) { done(); return; }
     const cr = chip.getBoundingClientRect();
     const x0 = wr.left + PANEL_PAD + sprite.x, y0 = wr.top + PANEL_PAD + sprite.y;
@@ -854,25 +854,25 @@
     await afterTurn();
   }
 
-  /* watchdog: if a turn ever hangs (the board stops mid-fall and takes no moves), finish the pending
-     animations; if that is not enough, redraw the board from the game state and hand control back */
-  let busySince = 0, kicked = false;
+  /* watchdog: a turn that hangs (the board stops mid-fall and takes no moves) is one where the game still
+     says busy but nothing at all is animating or waiting. Only after 5 s of that, redraw the board from the
+     game state and hand control back. A normal turn always has an animation or timer pending. */
+  let idleSince = 0;
   setInterval(() => {
-    const live = state && !state.over && !state.ending && !state.timeUp && busy && !coach && document.visibilityState === 'visible' && $('game').classList.contains('on') && (state.rush || !goalDone());
-    if (!live) { busySince = 0; kicked = false; return; }
+    const stuck = state && !state.over && !state.ending && !state.timeUp && busy && !coach && document.visibilityState === 'visible' &&
+      $('game').classList.contains('on') && !stage.anims.length && !stage.timers.length && (state.rush || !goalDone());
+    if (!stuck) { idleSince = 0; return; }
     const now = performance.now();
-    if (!busySince) { busySince = now; return; }
-    if (now - busySince > 9000 && !kicked) { kicked = true; stage.flush(); return; }
-    if (now - busySince > 13000) {
-      busySince = 0; kicked = false;
-      try {
-        stage.reset();
-        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p) stage.add(p, r, c); }
-        dropAll(M.gravity(board, state.lv.col));
-      } catch (e) {}
-      busy = false; renderHud(); armHint();
-    }
-  }, 1000);
+    if (!idleSince) { idleSince = now; return; }
+    if (now - idleSince < 5000) return;
+    idleSince = 0;
+    try {
+      stage.reset();
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p) stage.add(p, r, c); }
+      dropAll(M.gravity(board, state.lv.col));
+    } catch (e) {}
+    busy = false; renderHud(); armHint();
+  }, 500);
 
   async function cascade(info) {
     let chain = 1;

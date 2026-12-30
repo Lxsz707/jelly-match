@@ -253,7 +253,7 @@
   const SKIN_IMG = []; let skinReady = false; const skinWait = [];
   const SP_IMG = {}; let spReady = false;
   // errors inside the animation loop are kept (for checking) instead of freezing the board
-  const fxErr = (e) => { try { const l = (window.__fxErrs = window.__fxErrs || []); if (l.length < 30) l.push(String(e && (e.stack || e.message) || e)); console.error('[fx]', e); } catch (x) {} };
+  const fxErr = (e) => { try { const l = (window.__fxErrs = window.__fxErrs || []); if (l.length < 30) { l.push(String(e && (e.stack || e.message) || e)); console.error('[fx]', e); } } catch (x) {} };
   function loadSkinImgs(base, cb) {
     if (skinReady) { if (cb) cb(); return; }
     if (cb) skinWait.push(cb);
@@ -297,18 +297,27 @@
     }
 
     /* ---------- layout ---------- */
-    resize(cell) {
+    resize(cell, force) {
+      // iPhone Safari caps the memory all canvases may use and frees old ones late: past the cap new canvases
+      // draw blank (pieces vanish) and the page is killed. So nothing is reallocated when nothing changed,
+      // and replaced canvases are emptied at once.
+      const dpr = Math.min(2, root.devicePixelRatio || 1);
+      const key = cell + '|' + dpr + '|' + this.skin + '|' + skinReady;
+      if (!force && key === this.cacheKey && this.cache.length) return;
+      this.cacheKey = key;
       this.cell = cell;
       this.pad = Math.round(cell * 0.9);
-      this.dpr = Math.min(2, root.devicePixelRatio || 1);
+      this.dpr = dpr;
       const size = cell * this.cols + this.pad * 2;
       this.size = size;
       this.cv.style.width = size + 'px';
       this.cv.style.height = size + 'px';
-      this.cv.width = Math.round(size * this.dpr);
-      this.cv.height = Math.round(size * this.dpr);
+      const pw = Math.round(size * this.dpr);
+      if (this.cv.width !== pw || this.cv.height !== pw) { this.cv.width = pw; this.cv.height = pw; }
+      this.cache.forEach((row) => row.forEach((c) => { c.width = c.height = 0; }));
       this.cache = [];
       for (let t = 0; t < 5; t++) this.cache.push([this.renderGem(t, 0), this.renderGem(t, 1), this.renderGem(t, 2)]);
+      this.icons = {};
       this.sprites.forEach((s) => { if (!s.busy) { s.x = (s.c + 0.5) * cell; s.y = (s.r + 0.5) * cell; } });
     }
     renderGem(type, face) {
@@ -369,11 +378,25 @@
         last = now;
         requestAnimationFrame(loop); // schedule first: one bad frame must never stop the game
         try { this.update(dt); } catch (e) { fxErr(e); }
-        try { this.draw(); } catch (e) { fxErr(e); }
+        try { this.draw(); } catch (e) { fxErr(e); this.resetCtx(); }
       };
       requestAnimationFrame(loop);
     }
     stop() { this.running = false; }
+    resetCtx() { const c = this.ctx; if (c.reset) { try { c.reset(); return; } catch (e) {} } const w = this.cv.width; this.cv.width = 0; this.cv.width = w; }
+    // a goal or obstacle icon as an <img>, made once per kind and board size (images do not count against the canvas cap)
+    iconImg(kind) {
+      this.icons = this.icons || {};
+      const k = kind;
+      if (!this.icons[k]) {
+        let cv;
+        if (typeof kind === 'number') { cv = document.createElement('canvas'); cv.width = cv.height = 56; const src = this.cache[kind] && this.cache[kind][0]; if (src) cv.getContext('2d').drawImage(src, 0, 0, 56, 56); }
+        else cv = makeIcon(kind, 56);
+        try { this.icons[k] = cv.toDataURL('image/png'); } catch (e) { this.icons[k] = ''; }
+        cv.width = cv.height = 0;
+      }
+      const im = new Image(); im.src = this.icons[k]; im.width = im.height = 56; im.style.cssText = 'width:100%;height:100%'; im.alt = ''; return im;
+    }
     wait(ms) { return new Promise((res) => this.timers.push({ t: ms / 1000, fn: res })); }
     after(ms, fn) { this.timers.push({ t: ms / 1000, fn }); }
     animate(dur, delay, fn, done) { this.anims.push({ t: -delay / 1000, dur: Math.max(0.001, dur), fn, done }); }
@@ -424,7 +447,7 @@
       }
       if (this.onFrame) this.onFrame(raw);
     }
-    setSkin(name) { if (this.skin === name) return; this.skin = name; if (this.cell) this.resize(this.cell); }
+    setSkin(name) { if (this.skin === name) return; this.skin = name; if (this.cell) this.resize(this.cell, true); }
     // finish every running animation at once (used when a level is restarted)
     flush() {
       const a = this.anims; this.anims = [];
@@ -647,12 +670,14 @@
       }
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 0, r * 8 + c + 1); }
       const list = [...this.sprites.values()];
-      const dsp = (s) => { ctx.save(); try { this.drawSprite(s); } catch (e) { fxErr(e); } ctx.restore(); };
+      let bad = false;
+      const dsp = (s) => { if (bad) return; ctx.save(); try { this.drawSprite(s); ctx.restore(); } catch (e) { fxErr(e); bad = true; } };
       list.filter((s) => s.z === 0).forEach(dsp);
       list.filter((s) => s.z > 0).sort((a, b) => a.z - b.z).forEach(dsp);
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 1, r * 8 + c + 1); }
       ctx.restore();
-      for (const f of this.fxs) { if (f.t < 0) continue; ctx.save(); try { f.draw(ctx, f.t / f.life); } catch (e) { fxErr(e); f.t = f.life; } ctx.restore(); }
+      if (bad) throw new Error('sprite draw failed'); // the loop resets the context, so saved states never pile up
+      for (const f of this.fxs) { if (f.t < 0) continue; ctx.save(); try { f.draw(ctx, f.t / f.life); ctx.restore(); } catch (e) { f.t = f.life; throw e; } }
       this.drawParts();
       ctx.restore();
     }

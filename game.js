@@ -470,10 +470,7 @@
     $('starRule').dataset.cur = cur;
   }
   function miniGem(c) {
-    const cv = document.createElement('canvas'); cv.width = cv.height = 56;
-    const src = stage.cache[c] && stage.cache[c][0];
-    if (src) cv.getContext('2d').drawImage(src, 0, 0, 56, 56);
-    const w = document.createElement('span'); w.className = 'mini'; w.appendChild(cv); return w;
+    const w = document.createElement('span'); w.className = 'mini'; w.appendChild(stage.iconImg(c)); return w;
   }
   function renderGoals() {
     if (!state) return;
@@ -484,7 +481,7 @@
       const left = leftOf(g, i);
       if (g.k === 'c') ch.appendChild(miniGem(g.c));
       else if (g.k === 's') ch.innerHTML = '<svg class="ic"><use href="#i-star"/></svg>';
-      else { const w = document.createElement('span'); w.className = 'mini'; w.appendChild(F.makeIcon(g.k, 56)); ch.appendChild(w); }
+      else { const w = document.createElement('span'); w.className = 'mini'; w.appendChild(stage.iconImg(g.k)); ch.appendChild(w); }
       const b = document.createElement('b'); b.textContent = chipText(g, left); ch.appendChild(b);
       if (!left) ch.classList.add('done');
       if (g.k === 's') ch.classList.add('wide');
@@ -1239,7 +1236,7 @@
       const ic = document.createElement('span'); ic.className = 'mini'; ic.style.cssText = 'flex:none;display:inline-flex;width:34px;height:34px';
       if (g.k === 'c') ic.appendChild(miniGem(g.c));
       else if (g.k === 's') ic.innerHTML = '<svg class="ic"><use href="#i-star"/></svg>';
-      else ic.appendChild(F.makeIcon(g.k, 56));
+      else ic.appendChild(stage.iconImg(g.k));
       const tx = document.createElement('span'); tx.textContent = t['gd_' + g.k](g.n);
       row.appendChild(ic); row.appendChild(tx); gl.appendChild(row);
     });
@@ -1682,7 +1679,7 @@
   applyLang();
   stage.start();
   layout();
-  F.loadSkinImgs('img/', () => { stage.skin = save.skin; if (stage.cell) stage.resize(stage.cell); if (state) renderGoals(); });
+  F.loadSkinImgs('img/', () => { stage.skin = save.skin; if (stage.cell) stage.resize(stage.cell, true); if (state) renderGoals(); });
   maybeRestore();
   setTimeout(coachCity, 1300);
   window.__m3 = { startRush, rushEnd, addXp, missions, get rushState() { return state; }, get coach() { return coach; }, get board() { return board; }, get state() { return state; }, get busy() { return busy; }, trySwap, startLevel, tapFire, save: () => save, stage };

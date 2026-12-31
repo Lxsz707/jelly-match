@@ -319,6 +319,8 @@
     clearTimeout(mTimers.get(el));
     if (name !== restOf(el)) mTimers.set(el, setTimeout(() => { el.src = 'img/mascot_' + restOf(el) + '.webp?v=45'; }, hold || 1600));
   }
+  // load every face up front, so a face change shows at once instead of blinking while the picture loads
+  ['happy', 'wink', 'excited', 'surprised', 'celebrate', 'sad', 'mood1', 'mood2', 'mood3'].forEach((n) => { const im = new Image(); im.src = 'img/mascot_' + n + '.webp?v=45'; });
   function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
   function hop(el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
 

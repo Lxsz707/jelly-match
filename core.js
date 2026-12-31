@@ -161,20 +161,40 @@
 
   // Row / column / 3x3 pieces set off the others in a chain. fx.activated records the order (for effects).
   // Cells a homing piece may aim at: pieces of the colours the level still needs, else anything.
-  function targetPool(b, skip) {
-    const goal = b.goalColors && b.goalColors.length ? b.goalColors : null;
-    if (!goal && !b.goalObst) { /* any piece */ }
-    const all = [], pref = [];
+  // Where a homing piece (the rocket) should land: every free cell gets a score for what the level still needs
+  // there (goal colours, the piece under a falling item, jelly, blocks, chains, slime). With plus = true the score
+  // counts the whole + the rocket clears. Returns the cells best first; best(pool) picks among the top ones.
+  function cellValue(b, y, x) {
+    if (!inb(y, x)) return 0;
+    const o = b[y][x]; let v = 0;
+    const jl = b.jelly && b.jelly[y] ? b.jelly[y][x] || 0 : 0;
+    if (b.goalJelly && jl > 0 && !(o && o.blk > 0)) v += 3 + jl;
+    if (!o) return v;
+    if (o.item) return v;
+    if (b.itemsLeft > 0 || countItems(b) > 0) { if (y > 0 && b[y - 1][x] && b[y - 1][x].item) v += 6; }
+    if (o.slime) { if (b.goalSlime) v += 4; }
+    else if (o.blk > 0 || o.lock > 0) { if (b.goalObst) v += 4; }
+    else if (b.goalColors && o.t >= 0 && b.goalColors.indexOf(o.t) >= 0) v += 3;
+    return v + 0.05;
+  }
+  function targetPool(b, skip, plus) {
+    const out = [];
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const o = b[y][x];
       if (!o || o.item || skip(y, x)) continue;
-      all.push([y, x]);
-      // item goal: the piece right under a falling item (clearing it lets the item drop one step)
-      if (b.itemsLeft > 0 && y > 0 && b[y - 1][x] && b[y - 1][x].item) { pref.push([y, x]); continue; }
-      if (goal && o.t >= 0 && goal.indexOf(o.t) >= 0) pref.push([y, x]);
-      else if (b.goalObst && (o.blk > 0 || o.lock > 0)) pref.push([y, x]);
+      let v = cellValue(b, y, x);
+      if (plus) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, c]) => { if (inb(y + a, x + c) && b[y + a][x + c] && !skip(y + a, x + c)) v += 0.7 * cellValue(b, y + a, x + c); });
+      out.push({ y, x, v: v + Math.random() * 0.01 });
     }
-    return pref.length ? pref : all;
+    out.sort((p, q) => q.v - p.v);
+    return out.map((o) => Object.assign([o.y, o.x], { v: o.v }));
+  }
+  // a pick among the best-scored cells (anything within 10% of the top), so it aims well but not always at one spot
+  function best(pool) {
+    if (!pool.length) return null;
+    const top = pool[0].v || 0;
+    const n = Math.max(1, pool.filter((c) => (c.v || 0) >= top * 0.9).length);
+    return pool[rnd(Math.min(n, pool.length))];
   }
 
   function expand(b, keys, fx) {
@@ -192,9 +212,9 @@
         if (fx && fx.consumeCarry) p.carried = false;
       }
       if (p.s === 'plane') {
-        const pool = p.ft ? [p.ft] : targetPool(b, (y, x) => (y === r && x === c) || out.has(key(y, x)));
+        const pool = p.ft ? [p.ft] : targetPool(b, (y, x) => (y === r && x === c) || out.has(key(y, x)), true);
         if (pool.length) {
-          const [ty, tx] = pool[rnd(pool.length)];
+          const [ty, tx] = p.ft ? p.ft : best(pool);
           act.tr = ty; act.tc = tx;
           [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, bb]) => add.push([ty + a, tx + bb]));
         }
@@ -356,7 +376,7 @@
         A.s = null; B.s = null;
         const pool = targetPool(b, (y, x) => clear.has(key(y, x)) || !!b[y][x].s);
         for (let k = 0; k < 3 && pool.length; k++) {
-          const [ty, tx] = pool.splice(rnd(pool.length), 1)[0];
+          const pick = best(pool); pool.splice(pool.indexOf(pick), 1); const [ty, tx] = pick;
           clear.add(key(ty, tx));
           fx.activated.push({ r: cellB[0], c: cellB[1], s: 'plane', depth: 0, extra: k * 140, tr: ty, tc: tx });
         }
@@ -364,9 +384,9 @@
         // plane + line/bomb: the plane carries the other piece to a spot the level needs and it goes off there
         const plane = A.s === 'plane' ? A : B;
         const cargo = A.s === 'plane' ? B : A;
-        const pool = targetPool(b, (y, x) => clear.has(key(y, x)) || !!b[y][x].s);
+        const pool = targetPool(b, (y, x) => clear.has(key(y, x)) || !!b[y][x].s, true);
         if (pool.length) {
-          const [ty, tx] = pool[rnd(pool.length)];
+          const [ty, tx] = best(pool);
           plane.ft = [ty, tx];
           b[ty][tx].s = cargo.s; b[ty][tx].carried = true;
           cargo.s = null;
@@ -499,7 +519,7 @@
         const k = write - top + 1;
         for (let y = write; y >= top; y--) {
           let p;
-          if (top === 0 && b.itemsLeft > 0 && countItems(b) < 2 && Math.random() < 0.22) {
+          if (top === 0 && b.itemsLeft > 0 && countItems(b) < 2 && (countItems(b) === 0 || Math.random() < 0.35)) {
             p = mkItem(); b.itemsLeft--;
           } else {
             let col = rnd(nColors);

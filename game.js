@@ -35,6 +35,8 @@
       locked: (n) => 'يفتح مع ' + n,
       perk_garden: 'الحديقة تجمّل مدينتك', perk_library: 'المكتبة تعطيك ٥ عملات زيادة كل ما تفوز', perk_bakery: 'المخبز يعطيك ماسح جاهز بأول كل مرحلة', perk_cafe: 'المقهى يزيد ٢ حركة بكل مرحلة',
       sweetInfo: 'الحركات الباقية تتحول مفرقعات وتنفجر لك!',
+      livesNone: 'خلصت أرواحك 💔', livesNext: (t) => 'روح جديدة بعد ' + t, livesRefill: (n) => 'عبّي الأرواح · ' + n + ' 🪙', livesWait: 'أنتظر', livesLeft: (n) => 'باقي لك ' + n + ' ❤️', livesFull: 'الأرواح كاملة ❤️', lifeBack: 'رجعت لك روح ❤️ تقدر تلعب', livesHow: 'تخسر روح بس لما تخسر مرحلة، وترجع لك روح كل دقيقتين. تحدي ٦٠ ثانية مجاني دايم.',
+      preSub: 'تبي مساعدة قبل ما تبدأ؟ اختياري', pre_line: 'ماسح جاهز', pre_bomb: 'قنبلة جاهزة', pre_hammer: 'مطرقة', preStart: 'ابدأ', hammerTip: 'اضغط على أي قطعة وتنكسر، بدون ما تخسر حركة', back: 'رجوع',
       starRule: (a, b) => '٣ نجوم: يبقى لك ' + a + ' حركات أو أكثر · نجمتين: ' + b + ' أو أكثر',
       allDone: 'خلصت كل المراحل! 🎉', allDoneText: 'شكراً من قلبي على اللعب! المراحل الجاية تتولد لك بلا نهاية وكل دورة أصعب. رأيك يفرق معي، اكتب لي ملاحظاتك.',
       contOffer: (n) => 'كمّل بخمس حركات · ' + n + ' 🪙', noCoins: 'ما عندك عملات كفاية، تجيك من الفوز والهدية اليومية', coinsGot: (n) => '+' + n + ' عملة 🪙', mercy: 'مساعدة صغيرة: حركتين زيادة لهالمرحلة', bMoves: 'خمس حركات', bShuffle: 'خلط', bPower: 'عنصر مميز', noStars: 'ما عندك نجوم كفاية', noShuffle: 'ما قدرت أخلط اللوحة، ما انخصم شي',
@@ -98,6 +100,8 @@
       locked: (n) => 'Unlocks with ' + n,
       perk_garden: 'The Garden beautifies your town', perk_library: 'The Library gives you 5 extra coins every win', perk_bakery: 'The Bakery gives you a line clearer at the start of every level', perk_cafe: 'The Cafe adds 2 moves to every level',
       sweetInfo: 'Your leftover moves turn into blasters and go off!',
+      livesNone: 'Out of lives 💔', livesNext: (t) => 'Next life in ' + t, livesRefill: (n) => 'Refill lives · ' + n + ' 🪙', livesWait: 'I\'ll wait', livesLeft: (n) => n + ' ❤️ left', livesFull: 'Lives full ❤️', lifeBack: 'A life is back ❤️ you can play', livesHow: 'You only lose a life when you lose a level, and one comes back every 2 minutes. The 60-second challenge is always free.',
+      preSub: 'Want some help before you start? Optional', pre_line: 'Line clearer', pre_bomb: 'Bomb', pre_hammer: 'Hammer', preStart: 'Start', hammerTip: 'Tap any piece to smash it, without using a move', back: 'Back',
       starRule: (a, b) => '3 stars: ' + a + ' or more moves left · 2 stars: ' + b + ' or more',
       allDone: 'You finished every level! 🎉', allDoneText: 'Thank you so much for playing! New levels keep coming without end, each round a bit harder. Your opinion matters, please share your feedback.',
       contOffer: (n) => 'Keep going: 5 moves · ' + n + ' 🪙', noCoins: 'Not enough coins. Win levels and claim the daily gift to earn more', coinsGot: (n) => '+' + n + ' coins 🪙', mercy: 'A little help: 2 extra moves for this level', bMoves: '+5 moves', bShuffle: 'Shuffle', bPower: 'Power-up', noStars: 'Not enough stars', noShuffle: 'Could not shuffle, nothing was charged',
@@ -332,7 +336,7 @@
   function say(txt) { $('bubble').textContent = txt; }
   function renderCity() {
     const t = L(), bal = balance();
-    $('bal').textContent = bal; renderCoins();
+    $('bal').textContent = bal; renderCoins(); renderLives();
     $$('.bld').forEach((b) => {
       const id = b.dataset.id, done = !!save.restored[id];
       b.classList.toggle('done', done);
@@ -421,7 +425,7 @@
   }
 
   function lvStat(i) { save.lv = save.lv || {}; return save.lv[i] || (save.lv[i] = { p: 0, w: 0, l: 0 }); }
-  function startLevel(idx) {
+  function startLevel(idx, picks) {
     const runId = ++levelRunId;
     coachEnd(); coach_goalNext = false;
     stage.reset();
@@ -441,6 +445,17 @@
       for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p && p.t >= 0 && !p.lock && !p.cd && !p.s) cand.push(p); }
       if (cand.length) cand[Math.floor(Math.random() * cand.length)].s = Math.random() < 0.5 ? 'row' : 'col';
     }
+    // boosters bought before the level: ready specials on the board, and a hammer to use during it
+    if (picks) {
+      const put = (kind) => {
+        const cand = [];
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { const p = board[r][c]; if (p && p.t >= 0 && !p.lock && !p.cd && !p.s) cand.push(p); }
+        if (cand.length) cand[Math.floor(Math.random() * cand.length)].s = kind;
+      };
+      if (picks.line) put(Math.random() < 0.5 ? 'row' : 'col');
+      if (picks.bomb) put('bomb');
+    }
+    state.hammer = picks && picks.hammer ? 1 : 0; hammerMode = false;
     stage.skin = save.skin; $('boardwrap').className = 'boardwrap'; setTier(idx);
     stage.setBoard(board);
     sel = null; busy = true; clearHint();
@@ -461,7 +476,7 @@
   }
 
   function renderHud() {
-    if (state.rush) { rushHud(); return; }
+    if (state.rush) { $('boost_hammer').hidden = true; rushHud(); return; }
     $('moves').textContent = state.moves; $('score').textContent = state.score;
     $('movesBox').classList.toggle('low', state.moves <= 5 && !state.over);
     renderBoost();
@@ -524,6 +539,8 @@
     if (!board || !state) return;
     board.goalColors = state.lv.g.filter((g, i) => g.k === 'c' && state.got[i] < g.n).map((g) => g.c);
     board.goalObst = state.lv.g.some((g, i) => (g.k === 'blk' || g.k === 'lock') && state.got[i] < g.n);
+    board.goalJelly = state.lv.g.some((g, i) => g.k === 'jelly' && state.got[i] < g.n);
+    board.goalSlime = state.lv.g.some((g, i) => g.k === 'slime' && state.got[i] < g.n);
     const ii = state.lv.g.findIndex((g) => g.k === 'item');
     if (ii >= 0) board.itemsLeft = Math.max(0, state.lv.g[ii].n - state.got[ii] - M.countItems(board));
     board.avoid = RIG && state.moves <= 3 && !state.over && goalProgress() >= 0.8 && board.goalColors.length ? { colors: board.goalColors, p: RIG } : null;
@@ -556,6 +573,7 @@
     const cell = cellAt(e); if (!cell) return;
     const pc = board[cell[0]][cell[1]];
     if (!pc) return;
+    if (hammerMode) { if (pc.item) return; hammerMode = false; useHammer(cell[0], cell[1]); return; }
     if (coach && !coachCellOk(cell[0], cell[1])) { coachNudge(); return; }
     if (pc.blk > 0 || pc.lock > 0) { if (sel) unsel(); stage.wiggle(pc); return; }
     clearHint();
@@ -818,6 +836,10 @@
       el.innerHTML = t[k] + '<small>' + BOOST[id] + ' 🪙</small>';
       el.disabled = !state || state.over || busy || bal < BOOST[id];
     });
+    const hb = $('boost_hammer');
+    hb.hidden = !state || state.rush || !(state.hammer > 0);
+    hb.innerHTML = '🔨 ' + t.pre_hammer + '<small>×' + (state ? state.hammer || 0 : 0) + '</small>';
+    hb.disabled = !state || state.over || busy; hb.classList.toggle('on', hammerMode);
   }
   async function useBoost(id) {
     if (!state || state.over || busy) return;
@@ -842,6 +864,112 @@
     busy = false; renderHud(); armHint();
   }
   ['moves', 'shuffle', 'power'].forEach((id) => $('boost_' + id).addEventListener('click', () => useBoost(id)));
+
+  /* ---------------- hammer: smash one piece (or knock a layer off an obstacle) without using a move ---------------- */
+  let hammerMode = false;
+  $('boost_hammer').addEventListener('click', () => {
+    if (!state || state.over || busy || !(state.hammer > 0)) return;
+    hammerMode = !hammerMode; clearHint(); unsel();
+    if (hammerMode) toast(L().hammerTip, 2600); else armHint();
+    renderBoost();
+  });
+  async function useHammer(r, c) {
+    busy = true; clearHint(); unsel(); syncGoals();
+    state.hammer = Math.max(0, state.hammer - 1); renderBoost();
+    sfx.make(); stage.shake(stage.cell * 0.12, 0.25);
+    const fx = { activated: [], type: 'fire', consumeCarry: true };
+    await cascade({ clear: M.expand(board, new Set([M.key(r, c)]), fx), creates: [], fx });
+    if (!state || state.over) return;
+    state.lv.g.forEach((g, i) => updateChip(i));
+    if (goalDone()) { await finale(); return; }
+    if (!M.hasMoves(board) && M.shuffle(board)) {
+      toast(L().shuffle);
+      const ps = [];
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const p = board[y][x]; const s = stage.get(p); if (s && (s.r !== y || s.c !== x)) ps.push(stage.moveTo(p, y, x, 380)); }
+      await Promise.all(ps);
+    }
+    busy = false; renderHud(); armHint();
+  }
+
+  /* ---------------- lives: 5, one lost per lost level, one back every 2 minutes ---------------- */
+  const LIVES_MAX = 5, LIFE_MS = 120000, LIFE_REFILL = 30;
+  function lives() {
+    const now = Date.now();
+    if (typeof save.lives !== 'number') { save.lives = LIVES_MAX; save.livesT = now; }
+    if (save.lives >= LIVES_MAX) { save.lives = LIVES_MAX; save.livesT = now; return save.lives; }
+    const n = Math.floor((now - (save.livesT || now)) / LIFE_MS);
+    if (n > 0) { save.lives = Math.min(LIVES_MAX, save.lives + n); save.livesT = save.lives >= LIVES_MAX ? now : save.livesT + n * LIFE_MS; persist(); }
+    return save.lives;
+  }
+  function lifeWait() {
+    const s = Math.ceil(Math.max(0, LIFE_MS - (Date.now() - save.livesT)) / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function loseLife() { if (lives() >= LIVES_MAX) save.livesT = Date.now(); save.lives = Math.max(0, save.lives - 1); persist(); renderLives(); }
+  function giveLife() { save.lives = Math.min(LIVES_MAX, lives() + 1); persist(); renderLives(); }
+  function renderLives() {
+    const n = lives();
+    $('livesN').textContent = n; $('livesT').textContent = n >= LIVES_MAX ? '' : lifeWait();
+    if ($('livesOverlay').classList.contains('show')) {
+      if (n > 0) { $('livesOverlay').classList.remove('show'); toast(L().lifeBack, 2600); }
+      else $('lvNext').textContent = L().livesNext(lifeWait());
+    }
+  }
+  setInterval(renderLives, 1000);
+  function openLives() {
+    const t = L();
+    $('lvTitle').textContent = t.livesNone; $('lvHow').textContent = t.livesHow;
+    $('lvNext').textContent = t.livesNext(lifeWait());
+    $('lvRefill').textContent = t.livesRefill(LIFE_REFILL); $('lvWait').textContent = t.livesWait;
+    $('livesOverlay').classList.add('show');
+  }
+  $('lvRefill').addEventListener('click', () => {
+    if (coins() < LIFE_REFILL) { toast(L().noCoins, 3000); return; }
+    save.coins = coins() - LIFE_REFILL; save.lives = LIVES_MAX; save.livesT = Date.now(); persist(); renderCoins();
+    $('livesOverlay').classList.remove('show'); renderLives(); sfx.make(); toast(L().livesFull);
+  });
+  $('lvWait').addEventListener('click', () => $('livesOverlay').classList.remove('show'));
+  $('livesPill').addEventListener('click', () => { const t = L(); toast(lives() >= LIVES_MAX ? t.livesFull : t.livesNext(lifeWait()), 2600); });
+
+  /* ---------------- before a level: optional boosters bought with coins ---------------- */
+  const PRE = { line: 15, bomb: 20, hammer: 15 }, PRE_ICON = { line: '↔️', bomb: '💣', hammer: '🔨' };
+  let preIdx = 0, prePick = {};
+  const preCost = () => Object.keys(prePick).reduce((a, k) => a + (prePick[k] ? PRE[k] : 0), 0);
+  function playLevel(idx) {
+    ensureAudio();
+    if (lives() <= 0) { openLives(); return; }
+    if (idx < 5) { startLevel(idx); return; } // the first levels start straight away, while players learn
+    preIdx = idx; prePick = {}; renderPre();
+    $('endOverlay').classList.remove('show'); $('preOverlay').classList.add('show');
+  }
+  function renderPre() {
+    const t = L();
+    $('preTitle').textContent = t.level(preIdx + 1); $('preSub').textContent = t.preSub; $('preBack').textContent = t.back;
+    Object.keys(PRE).forEach((k) => {
+      const b = $('pre_' + k);
+      b.innerHTML = '<span class="pi">' + PRE_ICON[k] + '</span>' + t['pre_' + k] + '<small>' + PRE[k] + ' 🪙</small>';
+      b.classList.toggle('on', !!prePick[k]);
+    });
+    const cost = preCost();
+    $('preStart').textContent = cost ? t.preStart + ' · ' + cost + ' 🪙' : t.preStart;
+  }
+  Object.keys(PRE).forEach((k) => $('pre_' + k).addEventListener('click', () => {
+    if (prePick[k]) prePick[k] = false;
+    else if (coins() < preCost() + PRE[k]) { toast(L().noCoins, 3000); return; }
+    else prePick[k] = true;
+    sfx.click && sfx.click(); renderPre();
+  }));
+  $('preStart').addEventListener('click', () => {
+    const cost = preCost();
+    if (coins() < cost) { toast(L().noCoins, 3000); return; }
+    if (cost) { save.coins = coins() - cost; persist(); renderCoins(); }
+    $('preOverlay').classList.remove('show');
+    startLevel(preIdx, Object.assign({}, prePick));
+  });
+  $('preBack').addEventListener('click', () => {
+    $('preOverlay').classList.remove('show');
+    if (!$('city').classList.contains('on') && (!state || state.over)) { persist(); stage.flush(); busy = true; renderCity(); show('city'); }
+  });
 
   async function tapFire(r, c) {
     if (busy || state.over || state.timeUp) return;
@@ -1168,7 +1296,7 @@
   $('btnContinue').addEventListener('click', () => {
     if (!state || !state.over || coins() < BOOST.moves) return;
     save.coins = coins() - BOOST.moves; renderCoins(); save.stats.lost = Math.max(0, save.stats.lost - 1); { const s = lvStat(state.idx); s.l = Math.max(0, s.l - 1); } persist();
-    state.moves += 5; state.total += 5; state.over = false; busy = false;
+    state.moves += 5; state.total += 5; state.over = false; busy = false; giveLife();
     $('endOverlay').classList.remove('show'); $('btnContinue').hidden = true;
     sfx.make(); renderHud(); face($('mGame'), 'happy', 1200); armHint();
   });
@@ -1186,7 +1314,7 @@
       mission('win'); if (stars === 3) mission('stars3');
       persist(); sfx.win(); confetti(40);
     } else {
-      save.stats.lost++; lvStat(state.idx).l++;
+      save.stats.lost++; lvStat(state.idx).l++; loseLife();
       persist(); sfx.lose(); face($('mGame'), 'sad', 3000);
     }
     const xg = win ? 30 + stars * 10 : 8, up = addXp(xg);
@@ -1194,7 +1322,7 @@
     await sleep(win ? 500 : 700);
     const lastDone = win && state.idx === BASE_N - 1 && !save.fbAsked;
     $('endTitle').textContent = lastDone ? t.allDone : (win ? t.win : t.lose);
-    $('endText').textContent = lastDone ? t.allDoneText + ' ' + t.starsNew(gain) : (win ? t.starsNew(gain) + ' · ' + t.coinsGot(coinGain) + ' · ' + t.xpGot(xg) : (why ? t[why] : t.loseText) + ' · ' + t.xpGot(xg));
+    $('endText').textContent = lastDone ? t.allDoneText + ' ' + t.starsNew(gain) : (win ? t.starsNew(gain) + ' · ' + t.coinsGot(coinGain) + ' · ' + t.xpGot(xg) : (why ? t[why] : t.loseText) + ' · ' + t.xpGot(xg) + ' · ' + t.livesLeft(lives()));
     const sEl = $('endStars'); sEl.innerHTML = '';
     for (let i = 0; i < 3; i++) {
       const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 24 24');
@@ -1224,7 +1352,7 @@
 
   /* ---------------- buttons ---------------- */
   $$('.bld').forEach((b) => b.addEventListener('click', () => onBuilding(b)));
-  $('btnPlay').addEventListener('click', () => { ensureAudio(); startLevel(save.cur); });
+  $('btnPlay').addEventListener('click', () => playLevel(save.cur));
 
   /* ---------------- pause ---------------- */
   function openPause() {
@@ -1254,7 +1382,7 @@
   $('pauseRestart').addEventListener('click', () => { $('pauseOverlay').classList.remove('show'); if (state && state.rush) { state.over = true; startRush(); } else startLevel(state ? state.idx : save.cur); });
   $('btnBack').addEventListener('click', () => { persist(); stage.flush(); busy = true; state && (state.over = true); clearHint(); $('endOverlay').classList.remove('show'); renderCity(); show('city'); });
   $('btnEndCity').addEventListener('click', () => { $('endOverlay').classList.remove('show'); renderCity(); show('city'); const m = $('mCity'); face(m, 'happy'); hop(m); });
-  $('btnEndMain').addEventListener('click', (e) => { startLevel(e.currentTarget.dataset.act === 'next' ? state.idx + 1 : state.idx); });
+  $('btnEndMain').addEventListener('click', (e) => { playLevel(e.currentTarget.dataset.act === 'next' ? state.idx + 1 : state.idx); });
   $('btnLang').addEventListener('click', () => { save.lang = save.lang === 'ar' ? 'en' : 'ar'; persist(); applyLang(); });
   $('btnSound').addEventListener('click', () => { save.sound = !save.sound; persist(); ensureAudio(); applyLang(); });
   $('btnMusic').addEventListener('click', () => { save.music = !wantMusic(); persist(); ensureAudio(); syncMusic(); applyLang(); });
@@ -1264,7 +1392,7 @@
       const b = document.createElement('button'); b.disabled = i > u; if (state && i === state.idx) b.classList.add('cur');
       b.innerHTML = (i + 1) + '<small>' + '★'.repeat(save.best[i] || 0) + '</small><em class="dtag" style="background:' + DIFF_COLORS[diffOf(i)] + '">' + L().diff[diffOf(i)] + '</em>';
       b.style.borderBottom = '5px solid ' + DIFF_COLORS[diffOf(i)];
-      b.addEventListener('click', () => { $('levelOverlay').classList.remove('show'); startLevel(i); }); g.appendChild(b);
+      b.addEventListener('click', () => { $('levelOverlay').classList.remove('show'); playLevel(i); }); g.appendChild(b);
     });
     $('levelOverlay').classList.add('show');
     const all = g.querySelectorAll('button:not(:disabled)'); if (all.length) all[all.length - 1].scrollIntoView({ block: 'center' });

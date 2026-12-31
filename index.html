@@ -113,7 +113,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .conf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;z-index:30;pointer-events:none}
 </style>
 <div class="bar">
-  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><div class="pill" id="starPill"><svg class="ic"><use href="#i-star"/></svg><b id="bal">0</b></div><div class="pill coin"><span aria-hidden="true">🪙</span><b class="coinsNum">0</b></div></div>
+  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><div class="pill" id="starPill"><svg class="ic"><use href="#i-star"/></svg><b id="bal">0</b></div><div class="pill coin"><span aria-hidden="true">🪙</span><b class="coinsNum">0</b></div><div class="pill heart" id="livesPill" role="button"><span aria-hidden="true">❤️</span><b id="livesN">5</b><small id="livesT"></small></div></div>
   <div class="ttl"><div class="name" data-i18n="cityName"></div><div class="sub" data-i18n="proto"></div></div>
   <div class="tools"><button class="btn sq" id="btnSound" aria-label="Sound"><svg class="ic"><use href="#i-snd"/></svg></button><button class="btn sq" id="btnMusic" aria-label="Music">♪</button><button class="btn" id="btnLang">EN</button></div>
 </div>
@@ -156,6 +156,12 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .bst{flex:1;max-width:120px;border:0;border-radius:14px;padding:8px 4px;font-weight:800;font-size:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #c9d3ef;line-height:1.2}
 .bst small{display:block;font-size:12px;color:#d9822b;font-weight:700}
 .bst:disabled{opacity:.45}
+.bst.ham.on{background:#fff0bf;outline:3px solid #ffb347}
+.pill.heart{font-size:17px;padding:3px 12px;cursor:pointer}.pill.heart small{font-size:12px;font-weight:800;opacity:.7}.pill.heart small:empty{display:none}
+.prebox{display:flex;gap:8px;margin:12px 0 14px}
+.prebox button{flex:1;border:0;border-radius:14px;padding:10px 4px;background:#eef3ff;font-family:inherit;font-weight:800;font-size:13px;color:var(--ink);box-shadow:0 3px 0 #c9d3ef;line-height:1.35}
+.prebox button .pi{display:block;font-size:28px;margin-bottom:2px}.prebox button small{display:block;opacity:.7}
+.prebox button.on{background:#fff0bf;outline:3px solid #ffb347}
 .bst:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #c9d3ef}
 .dbadge{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:2px 9px;vertical-align:middle;margin-inline-start:4px}
 .starrule{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 6px}
@@ -223,7 +229,7 @@ body.rush .starrule{font-size:14px}
   <div class="toast2" id="toast2"></div>
   <button class="btn skip" id="btnSkip" hidden data-i18n="skip"></button>
 </div>
-<div class="boosters"><button class="bst" id="boost_moves"></button><button class="bst" id="boost_shuffle"></button><button class="bst" id="boost_power"></button></div>
+<div class="boosters"><button class="bst" id="boost_moves"></button><button class="bst" id="boost_shuffle"></button><button class="bst" id="boost_power"></button><button class="bst ham" id="boost_hammer" hidden></button></div>
 <p class="note" data-i18n="note"></p>
 </section>
 </main>
@@ -283,6 +289,20 @@ body.rush .starrule{font-size:14px}
   <button class="btn main" id="btnContinue" hidden style="width:100%;margin-bottom:8px"></button>
   <div class="row"><button class="btn" id="btnEndCity"></button><button class="btn main" id="btnEndMain"></button></div>
 </div></div>
+<div class="overlay" id="preOverlay"><div class="card">
+  <h2 id="preTitle"></h2>
+  <p id="preSub"></p>
+  <div class="prebox"><button id="pre_line"></button><button id="pre_bomb"></button><button id="pre_hammer"></button></div>
+  <div class="row"><button class="btn" id="preBack"></button><button class="btn main" id="preStart"></button></div>
+</div></div>
+<div class="overlay" id="livesOverlay"><div class="card">
+  <div style="font-size:56px;line-height:1">💔</div>
+  <h2 id="lvTitle"></h2>
+  <p id="lvNext" style="font-weight:800;font-size:18px;color:var(--ink)"></p>
+  <p id="lvHow"></p>
+  <button class="btn main" id="lvRefill" style="width:100%;margin-bottom:8px"></button>
+  <button class="btn" id="lvWait" style="width:100%"></button>
+</div></div>
 <div class="overlay" id="rushOverlay"><div class="card">
   <h2 id="rTitle"></h2>
   <div class="rscore" id="rScore">0</div>
@@ -327,7 +347,7 @@ body.rush .starrule{font-size:14px}
   <h2 data-i18n="custom" style="text-align:center"></h2><p data-i18n="customSub" style="text-align:center"></p>
   <h3 data-i18n="skinTitle"></h3><div class="swatch" id="skinList"></div>
   <h3 data-i18n="audioTitle"></h3><div class="swatch" id="audioList"></div>
-  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v61</p>
+  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v62</p>
   <div class="row"><button class="btn main" id="customClose" data-i18n="close"></button></div>
 </div></div>
 <div class="overlay" id="installOverlay"><div class="card" style="text-align:start">
@@ -379,9 +399,9 @@ body.rush .starrule{font-size:14px}
 </style>
 <div class="toast" id="toast"></div>
 
-<script src="core.js?v=1798670000"></script>
-<script src="levels.js?v=1798670000"></script>
-<script src="fx.js?v=1798670000"></script>
-<script src="game.js?v=1798670000"></script>
+<script src="core.js?v=1798680000"></script>
+<script src="levels.js?v=1798680000"></script>
+<script src="fx.js?v=1798680000"></script>
+<script src="game.js?v=1798680000"></script>
 </body>
 </html>

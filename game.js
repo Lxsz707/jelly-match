@@ -386,10 +386,10 @@
 
   /* ---------------- stage / layout ---------------- */
   const stage = new F.Stage($('cv'));
-  const PANEL_PAD = 8;
+  const PANEL_PAD = 6;
   let cellPx = 44;
   function layout() {
-    const w = Math.min(window.innerWidth, 480) - 28;
+    const w = Math.min(window.innerWidth, 480) - 8; // the board reaches past the page padding, nearly edge to edge
     const h = window.innerHeight - 250;
     const cell = Math.max(32, Math.min(58, Math.floor((Math.min(w, h) - PANEL_PAD * 2) / 8)));
     cellPx = cell;

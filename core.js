@@ -15,7 +15,7 @@
 
   // ---- obstacles: piece kinds ----
   // t >= 0 colour piece (may carry .lock chain layers and .cd countdown) | t -1 rainbow | t -2 layered block (.blk) |
-  // t -3 collectible item | t -4 slime (.blk = 1, spreads)
+  // t -3 collectible item | t -4 slime (.blk = 1, spreads) | t -5 chocolate (.blk = 1..2 layers, spreads)
   const isFixed = (p) => !!p && (p.blk > 0 || p.lock > 0);
   const isHole = (b, r, c) => !!(b.hole && b.hole[r][c]);
   const matchable = (p) => !!p && p.t >= 0;
@@ -23,6 +23,7 @@
   const tAt = (b, r, c) => (r >= 0 && c >= 0 && b[r][c] && matchable(b[r][c]) ? b[r][c].t : -9);
   const mkBlock = (n) => { const p = mk(-2); p.blk = n; p.blk0 = n; return p; };
   const mkSlime = () => { const p = mk(-4); p.blk = 1; p.slime = true; return p; };
+  const mkChoc = (n) => { const p = mk(-5); p.blk = n; p.blk0 = n; p.choc = true; return p; };
   const mkItem = () => { const p = mk(-3); p.item = true; return p; };
 
   // Can the player swap these two cells? Fixed obstacles and chained pieces stay put; a rainbow needs a colour piece.
@@ -54,6 +55,8 @@
           const bl = +(cellOf(lv.blk, r, c) || 0);
           if (bl > 0) { b[r].push(mkBlock(bl)); continue; }
           if (cellOf(lv.slime, r, c) === '1') { b[r].push(mkSlime()); continue; }
+          const ch = +(cellOf(lv.choc, r, c) || 0);
+          if (ch > 0) { b[r].push(mkChoc(ch)); continue; }
           let t;
           do {
             t = rnd(nColors);
@@ -67,6 +70,8 @@
       }
       if (hole) b.hole = hole;
       if (jelly) b.jelly = jelly;
+      if (lv.belt) b.belt = lv.belt.map((x) => x.slice());
+      if (lv.portals) b.portals = lv.portals.map((x) => x.slice());
       // chains on colour pieces
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
         const n = +(cellOf(lv.lock, r, c) || 0);
@@ -89,16 +94,16 @@
 
   // Totals used to size goals: jelly layers and block pieces on a fresh board.
   function totals(b) {
-    let jelly = 0, blk = 0, slime = 0, items = 0, lock = 0;
+    let jelly = 0, blk = 0, slime = 0, items = 0, lock = 0, choc = 0;
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (b.jelly) jelly += b.jelly[r][c] || 0;
       const p = b[r][c];
       if (!p) continue;
-      if (p.slime) slime++; else if (p.blk > 0) blk++;
+      if (p.slime) slime++; else if (p.choc) choc++; else if (p.blk > 0) blk++;
       if (p.item) items++;
       if (p.lock > 0) lock += p.lock;
     }
-    return { jelly, blk, slime, items, lock };
+    return { jelly, blk, slime, items, lock, choc };
   }
   const countItems = (b) => totals(b).items;
 
@@ -173,6 +178,7 @@
     if (o.item) return v;
     if (b.itemsLeft > 0 || countItems(b) > 0) { if (y > 0 && b[y - 1][x] && b[y - 1][x].item) v += 6; }
     if (o.slime) { if (b.goalSlime) v += 4; }
+    else if (o.choc) { if (b.goalChoc) v += 4; }
     else if (o.blk > 0 || o.lock > 0) { if (b.goalObst) v += 4; }
     else if (b.goalColors && o.t >= 0 && b.goalColors.indexOf(o.t) >= 0) v += 3;
     return v + 0.05;
@@ -428,15 +434,16 @@
   // Cached on info.plan so the game can animate before it applies.
   function planClear(b, info) {
     if (info.plan) return info.plan;
-    const plan = { remove: new Set(), hits: new Map(), broken: [], jelly: [], counts: {}, nBroken: 0, nSlime: 0, nLock: 0 };
+    const plan = { remove: new Set(), hits: new Map(), broken: [], jelly: [], counts: {}, nBroken: 0, nSlime: 0, nLock: 0, nChoc: 0, chocHit: false };
     const hit = (k, src) => {
       if (plan.hits.has(k)) return;
       const [r, c] = unkey(k);
       const p = b[r][c];
       if (!p) return;
       if (p.blk > 0) {
-        plan.hits.set(k, { r, c, kind: p.slime ? 'slime' : 'blk', left: p.blk - 1, src });
-        if (p.blk - 1 <= 0) { plan.remove.add(k); plan.broken.push({ r, c, slime: !!p.slime }); if (p.slime) plan.nSlime++; else plan.nBroken++; }
+        plan.hits.set(k, { r, c, kind: p.slime ? 'slime' : p.choc ? 'choc' : 'blk', left: p.blk - 1, src });
+        if (p.choc) plan.chocHit = true;
+        if (p.blk - 1 <= 0) { plan.remove.add(k); plan.broken.push({ r, c, slime: !!p.slime, choc: !!p.choc }); if (p.slime) plan.nSlime++; else if (p.choc) plan.nChoc++; else plan.nBroken++; }
       } else if (p.lock > 0) {
         plan.hits.set(k, { r, c, kind: 'lock', left: p.lock - 1, src });
         plan.nLock++;
@@ -495,46 +502,81 @@
 
   // Drops pieces and fills the top with new ones. Fixed obstacles (blocks, slime) and holes are walls: every column
   // is split into segments that fall and refill on their own. Each move: { piece, from, to, c, isNew, appear }.
+  // Portals: [r1, c1, r2, c2] sends what falls out of the bottom of (r1, c1) in through the top of (r2, c2).
+  // A segment fed by a portal takes its pieces from there, and only gets new ones when the portal has none to give.
   function gravity(b, nColors) {
-    const moves = [];
     const wall = (r, c) => isHole(b, r, c) || isFixed(b[r][c]);
+    const segs = [];
     for (let c = 0; c < COLS; c++) {
       let r = ROWS - 1;
       while (r >= 0) {
         if (wall(r, c)) { r--; continue; }
         let top = r;
         while (top - 1 >= 0 && !wall(top - 1, c)) top--;
-        let write = r;
-        for (let y = r; y >= top; y--) {
-          const p = b[y][c];
-          if (p) {
-            if (y !== write) {
-              b[write][c] = p;
-              b[y][c] = null;
-              moves.push({ piece: p, from: y, to: write, c, isNew: false });
-            }
-            write--;
-          }
-        }
-        const k = write - top + 1;
-        for (let y = write; y >= top; y--) {
-          let p;
-          if (top === 0 && b.itemsLeft > 0 && countItems(b) < 2 && (countItems(b) === 0 || Math.random() < 0.35)) {
-            p = mkItem(); b.itemsLeft--;
-          } else {
-            let col = rnd(nColors);
-            // optional bias (set by the game near the end of a level): refills dodge the colours still needed
-            if (b.avoid && b.avoid.colors.length && nColors > b.avoid.colors.length && Math.random() < b.avoid.p) {
-              const ok = []; for (let q = 0; q < nColors; q++) if (b.avoid.colors.indexOf(q) < 0) ok.push(q);
-              col = ok[rnd(ok.length)];
-            }
-            p = mk(col);
-          }
-          b[y][c] = p;
-          moves.push({ piece: p, from: y - k, to: y, c, isNew: true, appear: top > 0 });
-        }
+        segs.push({ c, top, bot: r });
         r = top - 1;
       }
+    }
+    const segAt = (r, c) => segs.find((g) => g.c === c && g.top <= r && r <= g.bot);
+    const links = (b.portals || []).map(([r1, c1, r2, c2]) => ({ from: segAt(r1, c1), to: segAt(r2, c2), pr: [r1, c1, r2, c2] }))
+      .filter((l) => l.from && l.to && l.from !== l.to);
+    const fed = new Set(links.map((l) => l.to));
+    const start = new Map(), tp = new Map(), born = new Map();
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const p = b[r][c]; if (p) start.set(p, [r, c]); }
+    const compact = (g) => {
+      let write = g.bot;
+      for (let y = g.bot; y >= g.top; y--) { const p = b[y][g.c]; if (p) { if (y !== write) { b[write][g.c] = p; b[y][g.c] = null; } write--; } }
+      return write; // rows top..write are empty
+    };
+    const pass = () => {
+      let moved = true, guard = 0;
+      while (moved && guard++ < 200) {
+        moved = false;
+        segs.forEach(compact);
+        for (const l of links) {
+          const p = b[l.from.bot][l.from.c];
+          if (p && !isFixed(p) && !b[l.to.top][l.to.c]) {
+            b[l.from.bot][l.from.c] = null; b[l.to.top][l.to.c] = p; tp.set(p, l.pr); moved = true;
+          }
+        }
+      }
+    };
+    const spawn = (g) => {
+      const write = compact(g), k = write - g.top + 1;
+      for (let y = write; y >= g.top; y--) {
+        let p;
+        if (g.top === 0 && b.itemsLeft > 0 && countItems(b) < 2 && (countItems(b) === 0 || Math.random() < 0.35)) {
+          p = mkItem(); b.itemsLeft--;
+        } else {
+          let col = rnd(nColors);
+          // optional bias (set by the game near the end of a level): refills dodge the colours still needed
+          if (b.avoid && b.avoid.colors.length && nColors > b.avoid.colors.length && Math.random() < b.avoid.p) {
+            const ok = []; for (let q = 0; q < nColors; q++) if (b.avoid.colors.indexOf(q) < 0) ok.push(q);
+            col = ok[rnd(ok.length)];
+          }
+          p = mk(col);
+        }
+        b[y][g.c] = p;
+        born.set(p, { from: y - k, appear: g.top > 0 });
+      }
+    };
+    pass();
+    for (let round = 0; round < 12; round++) {
+      segs.forEach((g) => { if (!fed.has(g)) spawn(g); });
+      pass();
+      if (segs.every((g) => compact(g) < g.top)) break;
+    }
+    // whatever is still empty (a portal with nothing to give, or the last pieces it took) fills from the top
+    segs.forEach((g) => { if (fed.has(g)) spawn(g); });
+    segs.forEach((g) => { if (!fed.has(g)) spawn(g); });
+    // what moved, for the animation
+    const moves = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const p = b[r][c]; if (!p) continue;
+      if (tp.has(p)) { moves.push({ piece: p, to: r, c, isNew: !start.has(p), tp: tp.get(p), from: r }); continue; }
+      if (born.has(p)) { const n = born.get(p); moves.push({ piece: p, from: n.from, to: r, c, isNew: true, appear: n.appear }); continue; }
+      const s0 = start.get(p);
+      if (s0 && s0[0] !== r) moves.push({ piece: p, from: s0[0], to: r, c, isNew: false });
     }
     return moves;
   }
@@ -544,7 +586,7 @@
     const out = [];
     for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
       const p = b[r][c];
-      if (p && p.item && (r === ROWS - 1 || isHole(b, r + 1, c))) { out.push({ r, c, piece: p }); b[r][c] = null; }
+      if (p && p.item && (r === ROWS - 1 || isHole(b, r + 1, c)) && !(b.portals || []).some((q) => q[0] === r && q[1] === c)) { out.push({ r, c, piece: p }); b[r][c] = null; }
     }
     return out;
   }
@@ -566,6 +608,38 @@
     const piece = mkSlime();
     b[y][x] = piece;
     return { r: y, c: x, old, piece };
+  }
+
+  // Chocolate grows onto a neighbouring colour piece when none of it was hit this move. Never onto a belt or portal cell.
+  function spreadChoc(b, cap) {
+    const cells = [];
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (b[r][c] && b[r][c].choc) cells.push([r, c]);
+    if (!cells.length || cells.length >= (cap || 16)) return null;
+    const busy = new Set();
+    (b.belt || []).forEach(([r, c]) => busy.add(key(r, c)));
+    (b.portals || []).forEach(([r1, c1, r2, c2]) => { busy.add(key(r1, c1)); busy.add(key(r2, c2)); });
+    const opts = [];
+    cells.forEach(([r, c]) => [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
+      const y = r + dr, x = c + dc;
+      const q = inb(y, x) && b[y][x];
+      if (q && q.t >= 0 && !q.s && !q.lock && !q.cd && !busy.has(key(y, x))) opts.push([y, x]);
+    }));
+    if (!opts.length) return null;
+    const [y, x] = opts[rnd(opts.length)];
+    const old = b[y][x];
+    const piece = mkChoc(1);
+    b[y][x] = piece;
+    return { r: y, c: x, old, piece };
+  }
+
+  // Conveyor: every piece on the belt moves one step along its loop. Returns [{piece, r, c}] (new spots).
+  function beltStep(b) {
+    const path = b.belt; if (!path || path.length < 2) return [];
+    const ps = path.map(([r, c]) => b[r][c]);
+    if (ps.some((p) => !p || p.blk > 0 || p.lock > 0)) return []; // a belt holding a fixed piece stays still
+    const out = [];
+    path.forEach(([r, c], i) => { const p = ps[(i - 1 + path.length) % path.length]; b[r][c] = p; out.push({ piece: p, r, c }); });
+    return out;
   }
 
   // One move passed: countdown pieces tick. Returns the cells that hit zero.
@@ -647,7 +721,7 @@
     return false;
   }
 
-  const api = { ROWS, COLS, key, unkey, inb, mk, newBoard, findRuns, findSquares, groupRuns, expand, resolveStep, comboSwap, fireSpecial, planClear, applyClear, gravity, hasMoves, allMoves, shuffle, canSwap, collectItems, spreadSlime, tickCd, totals, countItems, targetPool };
+  const api = { ROWS, COLS, key, unkey, inb, mk, newBoard, findRuns, findSquares, groupRuns, expand, resolveStep, comboSwap, fireSpecial, planClear, applyClear, gravity, hasMoves, allMoves, shuffle, canSwap, collectItems, spreadSlime, spreadChoc, beltStep, tickCd, totals, countItems, targetPool };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.M3 = api;
 })(typeof window !== 'undefined' ? window : globalThis);

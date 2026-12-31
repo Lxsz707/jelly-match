@@ -49,12 +49,12 @@
       bombLose: 'انفجرت قنبلة العداد! جرب مرة ثانية.', stuck: 'ما ينحرك',
       tip_jelly: 'الجيلي تحت القطع: طابق فوقه عشان ينكسر.', tip_blk: 'المربعات المغلفة ثابتة: طابق جنبها أو فجّرها وتنكسر طبقة طبقة.',
       tip_shape: 'شكل لوحة جديد: القطع ما تنزل في الفراغات.', tip_item: 'نزّل الكرز لتحت اللوحة عشان تجمعه.',
-      tip_lock: 'القطعة المسلسلة ثابتة: طابق معها أو جنبها عشان تنفك السلاسل.', tip_slime: 'العجينة تزحف كل حركة! طابق جنبها عشان تنظفها.',
+      tip_lock: 'القطعة المسلسلة ثابتة: طابق معها أو جنبها عشان تنفك السلاسل.', tip_slime: 'العجينة تزحف كل حركة! طابق جنبها عشان تنظفها.', tip_choc: 'الشوكولاتة تكبر كل حركة ما تلمسها! طابق جنبها مرتين عشان تكسرها.', tip_belt: 'السير يحرّك القطع اللي فوقه خطوة كل حركة، ويمكن يسوي لك مطابقات.', tip_portal: 'البوابة: اللي يطيح فيها يطلع من البوابة اللي بنفس لونها.',
       tip_cd: 'القطع اللي عليها عداد: صفّها قبل ما يوصل صفر وإلا تخسر!',
       pauseTitle: 'توقف مؤقت', pauseGoals: 'هدف المرحلة', pauseHow: 'كيف تنجزها', pauseResume: 'كمّل اللعب', pauseRestart: 'أعد المرحلة',
       gd_c: (n) => 'اجمع ' + n + ' قطعة من هذا اللون', gd_s: (n) => 'وصّل نقاطك إلى ' + n, gd_jelly: (n) => 'اكسر ' + n + ' طبقة جيلي: طابق فوقها',
       gd_blk: (n) => 'فك ' + n + ' طبقة من المربعات المغلفة: طابق جنبها أو فجّرها', gd_lock: (n) => 'فك ' + n + ' سلسلة: طابق جنب القطعة المسلسلة أو معها',
-      gd_slime: (n) => 'نظّف ' + n + ' من العجينة: طابق جنبها', gd_item: (n) => 'نزّل ' + n + ' كرز لتحت اللوحة',
+      gd_slime: (n) => 'نظّف ' + n + ' من العجينة: طابق جنبها', gd_choc: (n) => 'اكسر ' + n + ' شوكولاتة: طابق جنبها', gd_item: (n) => 'نزّل ' + n + ' كرز لتحت اللوحة',
       tutSwipe: 'اسحب القطعة مكان اليد 👆 عشان يصير ٣ من نفس اللون بخط واحد',
       tutGoal: 'هنا هدف المرحلة 🎯 وعدد حركاتك. خلّص الهدف قبل ما تخلص الحركات!', tutGo: 'يلا نلعب', tutOk: 'فهمت',
       tutPlay: 'اضغط هنا وابدأ أول مرحلة',
@@ -114,12 +114,12 @@
       bombLose: 'A countdown bomb went off! Try again.', stuck: 'It will not move',
       tip_jelly: 'Jelly sits under the pieces: match on top of it to crack it.', tip_blk: 'Wrapped blocks stay put: match next to them or blast them, one layer at a time.',
       tip_shape: 'New board shape: pieces do not fall through the gaps.', tip_item: 'Bring the cherries down to the bottom of the board to collect them.',
-      tip_lock: 'Chained pieces stay put: match with them or next to them to break the chains.', tip_slime: 'Slime creeps every move! Match next to it to clean it up.',
+      tip_lock: 'Chained pieces stay put: match with them or next to them to break the chains.', tip_slime: 'Slime creeps every move! Match next to it to clean it up.', tip_choc: 'Chocolate grows every move you leave it alone! Match next to it twice to break it.', tip_belt: 'The belt moves the pieces on it one step every move, and can make matches for you.', tip_portal: 'Portals: what falls into one comes out of the portal with the same colour.',
       tip_cd: 'Pieces with a counter: clear them before they hit zero or you lose!',
       pauseTitle: 'Paused', pauseGoals: 'Level goal', pauseHow: 'How to clear it', pauseResume: 'Resume', pauseRestart: 'Restart level',
       gd_c: (n) => 'Collect ' + n + ' pieces of this colour', gd_s: (n) => 'Reach ' + n + ' points', gd_jelly: (n) => 'Crack ' + n + ' jelly layers: match on top of them',
       gd_blk: (n) => 'Break ' + n + ' wrapped-block layers: match next to them or blast them', gd_lock: (n) => 'Break ' + n + ' chains: match next to or with the chained piece',
-      gd_slime: (n) => 'Clean up ' + n + ' slime: match next to it', gd_item: (n) => 'Bring ' + n + ' cherries down to the bottom',
+      gd_slime: (n) => 'Clean up ' + n + ' slime: match next to it', gd_choc: (n) => 'Break ' + n + ' chocolate: match next to it', gd_item: (n) => 'Bring ' + n + ' cherries down to the bottom',
       tutSwipe: 'Drag the piece under the hand 👆 to line up 3 of the same colour',
       tutGoal: 'This is the level goal 🎯 and your moves. Finish the goal before the moves run out!', tutGo: "Let's play", tutOk: 'Got it',
       tutPlay: 'Tap here to start your first level',
@@ -195,7 +195,11 @@
     const d = JSON.parse(JSON.stringify(src)); delete d.tip;
     let seed = (i * 9301 + 49297) % 2147483647; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const perm = [0, 1, 2, 3, 4]; for (let j = 4; j > 0; j--) { const q = Math.floor(rnd() * (j + 1)); [perm[j], perm[q]] = [perm[q], perm[j]]; }
-    if (k % 2) ['shape', 'jelly', 'blk', 'lock', 'slime'].forEach((f) => { if (d[f]) d[f] = mirror(d[f]); });
+    if (k % 2) {
+      ['shape', 'jelly', 'blk', 'lock', 'slime', 'choc'].forEach((f) => { if (d[f]) d[f] = mirror(d[f]); });
+      if (d.belt) d.belt = d.belt.map(([r, c]) => [r, 7 - c]);
+      if (d.portals) d.portals = d.portals.map(([r1, c1, r2, c2]) => [r1, 7 - c1, r2, 7 - c2]);
+    }
     d.g.forEach((g) => { if (g.k === 'c') g.c = perm[g.c]; if (g.n !== undefined && (g.k === 'c' || g.k === 's')) g.n = Math.round(g.n * (1 + 0.04 * round)); });
     return d;
   }
@@ -420,7 +424,7 @@
   // fills in the goal totals that depend on the board (jelly layers, blocks, chains, slime)
   function resolveLevel(base, b) {
     const tot = M.totals(b);
-    const auto = { jelly: tot.jelly, blk: tot.blk, lock: tot.lock, slime: tot.slime };
+    const auto = { jelly: tot.jelly, blk: tot.blk, lock: tot.lock, slime: tot.slime, choc: tot.choc };
     return Object.assign({}, base, { g: base.g.map((g) => Object.assign({}, g, { n: g.n !== undefined ? g.n : auto[g.k] || 0 })) });
   }
 
@@ -541,6 +545,7 @@
     board.goalObst = state.lv.g.some((g, i) => (g.k === 'blk' || g.k === 'lock') && state.got[i] < g.n);
     board.goalJelly = state.lv.g.some((g, i) => g.k === 'jelly' && state.got[i] < g.n);
     board.goalSlime = state.lv.g.some((g, i) => g.k === 'slime' && state.got[i] < g.n);
+    board.goalChoc = state.lv.g.some((g, i) => g.k === 'choc' && state.got[i] < g.n);
     const ii = state.lv.g.findIndex((g) => g.k === 'item');
     if (ii >= 0) board.itemsLeft = Math.max(0, state.lv.g[ii].n - state.got[ii] - M.countItems(board));
     board.avoid = RIG && state.moves <= 3 && !state.over && goalProgress() >= 0.8 && board.goalColors.length ? { colors: board.goalColors, p: RIG } : null;
@@ -752,7 +757,8 @@
   function featureCell(tip) {
     const test = {
       jelly: (p, r, c) => board.jelly && board.jelly[r][c] > 0, blk: (p) => p && p.t === -2, lock: (p) => p && p.lock > 0,
-      slime: (p) => p && p.slime, item: (p) => p && p.item, cd: (p) => p && p.cd > 0
+      slime: (p) => p && p.slime, item: (p) => p && p.item, cd: (p) => p && p.cd > 0, choc: (p) => p && p.choc,
+      belt: (p, r, c) => (board.belt || []).some((x) => x[0] === r && x[1] === c), portal: (p, r, c) => (board.portals || []).some((x) => x[0] === r && x[1] === c)
     }[tip];
     if (!test) return null;
     let best = null;
@@ -824,7 +830,7 @@
       if (++badRun >= 2) { clearTimeout(hintT); hintT = setTimeout(() => { if (!busy && state && !state.over) { const mv = M.allMoves(board); if (mv.length) { const m = mv[Math.floor(Math.random() * mv.length)]; hintCells = [board[m[0]][m[1]], board[m[2]][m[3]]]; stage.setHint(hintCells, true); } } }, 300); }
       return;
     }
-    badRun = 0; state.moves--; state.slimeHit = false; if (state.rush) rushMoved(); renderHud(); coachMoved();
+    badRun = 0; state.moves--; state.slimeHit = false; state.chocHit = false; if (state.rush) rushMoved(); renderHud(); coachMoved();
     await cascade(info);
     await afterTurn();
   }
@@ -976,7 +982,7 @@
     if (coach && !coachTapOk(r, c)) { coachNudge(); return; }
     coachMoved();
     busy = true; clearHint(); syncGoals();
-    state.moves--; state.slimeHit = false; if (state.rush) rushMoved(); renderHud();
+    state.moves--; state.slimeHit = false; state.chocHit = false; if (state.rush) rushMoved(); renderHud();
     await cascade(M.fireSpecial(board, r, c));
     await afterTurn();
   }
@@ -1042,6 +1048,7 @@
   function dropAll(mv) {
     const ps = [];
     mv.forEach((m) => {
+      if (m.tp) { ps.push(portalDrop(m)); return; }
       if (m.isNew && m.appear) { stage.add(m.piece, m.to, m.c, m.to); ps.push(stage.appear(m.piece, m.c * 22)); return; }
       if (m.isNew) stage.add(m.piece, m.to, m.c, m.from);
       ps.push(stage.fall(m.piece, m.to, m.c * 22 + (m.isNew ? 40 : 0)));
@@ -1049,6 +1056,18 @@
     return Promise.all(ps);
   }
 
+  // a piece slips down into a portal, then drops out of its partner and falls into place
+  function portalDrop(m) {
+    const [r1, c1, r2, c2] = m.tp;
+    let s = stage.get(m.piece);
+    if (!s) s = stage.add(m.piece, r2 - 1, c2, r2 - 1);
+    const into = (r1 + 1) * stage.cell, outY = r2 * stage.cell - stage.cell * 0.3;
+    s.busy = true; s.z = 0;
+    return stage.tween(s, { y: into, sx: 0.3, sy: 0.3, a: 0.2 }, 160, 'inQuad', m.c * 22).then(() => {
+      s.x = (c2 + 0.5) * stage.cell; s.y = outY; s.c = c2;
+      return stage.tween(s, { sx: 1, sy: 1, a: 1 }, 120, 'outQuad');
+    }).then(() => stage.fall(m.piece, m.to));
+  }
   const near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 
   async function clearStep(info, chain, opts) {
@@ -1193,10 +1212,11 @@
     });
     const maxD = items.reduce((m, it) => Math.max(m, it.d || 0), 0) + 160;
     state.lv.g.forEach((g, i) => {
-      const add = g.k === 'jelly' ? plan.jelly.length : g.k === 'blk' ? plan.nBroken : g.k === 'lock' ? plan.nLock : g.k === 'slime' ? plan.nSlime : 0;
+      const add = g.k === 'jelly' ? plan.jelly.length : g.k === 'blk' ? plan.nBroken : g.k === 'lock' ? plan.nLock : g.k === 'slime' ? plan.nSlime : g.k === 'choc' ? plan.nChoc : 0;
       if (add) { state.got[i] += add; stage.after(maxD, () => { state.shown[i] = Math.min(g.n, state.got[i]); updateChip(i); }); }
     });
     if (plan.nSlime) state.slimeHit = true;
+    if (plan.chocHit) state.chocHit = true;
 
     // pops
     sfx.pop(chain);
@@ -1223,6 +1243,21 @@
     if (!state.slimeHit) {
       const sp = M.spreadSlime(board);
       if (sp) { stage.pop(sp.old, 0); stage.add(sp.piece, sp.r, sp.c, sp.r); stage.appear(sp.piece, 140); sfx.make(); await sleep(320); }
+    }
+    // chocolate grows when none of it was hit this move
+    if (!state.chocHit) {
+      const sp = M.spreadChoc(board);
+      if (sp) { stage.pop(sp.old, 0); stage.add(sp.piece, sp.r, sp.c, sp.r); stage.appear(sp.piece, 140); sfx.wood(); await sleep(320); }
+    }
+    // the conveyor moves its pieces one step; any matches it makes go off
+    if (board.belt) {
+      const mv = M.beltStep(board);
+      if (mv.length) {
+        await Promise.all(mv.map((m) => stage.moveTo(m.piece, m.r, m.c, 260)));
+        syncGoals();
+        const info = M.resolveStep(board, null);
+        if (info) { await cascade(info); state.lv.g.forEach((g, i) => updateChip(i)); if (goalDone()) { await finale(); return; } }
+      }
     }
     // countdown pieces tick once per move
     const boom = M.tickCd(board);

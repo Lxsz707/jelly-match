@@ -252,6 +252,21 @@
   // picture pieces (the 'mine' skin): loaded once, drawn instead of the vector gems when ready
   const SKIN_IMG = []; let skinReady = false; const skinWait = [];
   const SP_IMG = {}; let spReady = false;
+  // obstacle pictures: chocolate (whole / cracked), conveyor belt tile, portal ring (grey, tinted per pair)
+  const OB_IMG = {};
+  const PORTAL_COL = ['#ff8a3d', '#3dc7ff', '#c06bff', '#5be36b'];
+  const portalTint = {}; // one small canvas per colour, made once
+  function portalPic(i) {
+    const col = PORTAL_COL[i % PORTAL_COL.length];
+    if (portalTint[col]) return portalTint[col];
+    const im = OB_IMG.portal; if (!im || !im.complete || !im.naturalWidth) return null;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const c = cv.getContext('2d');
+    c.drawImage(im, 0, 0, 128, 128);
+    c.globalCompositeOperation = 'multiply'; c.fillStyle = col; c.fillRect(0, 0, 128, 128);
+    c.globalCompositeOperation = 'destination-in'; c.drawImage(im, 0, 0, 128, 128);
+    return (portalTint[col] = cv);
+  }
   // errors inside the animation loop are kept (for checking) instead of freezing the board
   const fxErr = (e) => { try { const l = (window.__fxErrs = window.__fxErrs || []); if (l.length < 30) { l.push(String(e && (e.stack || e.message) || e)); console.error('[fx]', e); } } catch (x) {} };
   function loadSkinImgs(base, cb) {
@@ -265,10 +280,16 @@
       SKIN_IMG.push(im);
     }
     // the signature special-piece stickers (line clearers, bomb, rocket, rainbow orb), drawn over the pieces
+    for (const k of ['choc2', 'choc1', 'belt', 'portal']) { const im = new Image(); im.src = base + k + '.webp?v=1'; OB_IMG[k] = im; }
     for (const k of ['row', 'col', 'bomb', 'plane', 'rainbow']) {
       const im = new Image(); im.onload = () => { if (Object.values(SP_IMG).every((i) => i.complete && i.naturalWidth)) spReady = true; };
       im.src = base + 'sp_' + k + '.webp?v=1'; SP_IMG[k] = im;
     }
+  }
+  function drawChoc(ctx, R, cell, layers, orig) {
+    const im = layers < orig ? OB_IMG.choc1 : OB_IMG.choc2, S = cell * 0.98;
+    if (im && im.complete && im.naturalWidth) { ctx.drawImage(im, -S / 2, -S / 2, S, S); return; }
+    ctx.fillStyle = '#7b4426'; rr(ctx, -R, -R, R * 2, R * 2, R * 0.3); ctx.fill();
   }
   function makeIcon(kind, px, skinCell) {
     const cv = document.createElement('canvas'); cv.width = cv.height = px;
@@ -277,6 +298,7 @@
     if (kind === 'blk') drawBlock(c, R, 1, cell, true);
     else if (kind === 'item') drawItem(c, R, cell, 0);
     else if (kind === 'slime') drawSlime(c, R, 0, 0, cell);
+    else if (kind === 'choc') drawChoc(c, R, px * 1.1, 2, 2);
     else if (kind === 'lock') { c.fillStyle = '#6b7280'; c.beginPath(); c.arc(0, 0, R * 1.0, 0, TAU); c.fill(); drawChain(c, R, 1, cell); }
     else if (kind === 'jelly') { c.translate(-px / 2, -px / 2); drawJellyCell(c, 0, 0, px, 2, 0, 2, 0, 1); drawJellyCell(c, 0, 0, px, 2, 0, 2, 1, 1); }
     return cv;
@@ -526,7 +548,7 @@
         this.after(delayMs, () => {
           s.face = 1; s.gone = true; s.z = 2;
           this.tween(s, { sx: 1.28, sy: 1.28 }, 90, 'outQuad').then(() => {
-            this.burst(s.x, s.y, s.t === -2 ? ['#f3c98f', '#d9953f', '#fff'] : s.t === -4 ? ['#b8f58a', '#62c93f', '#fff'] : s.t === -3 ? ['#ff9fae', '#ff3f5f', '#58b84f'] : (s.s === 'rainbow' || s.t < 0 ? null : s.t), 1);
+            this.burst(s.x, s.y, s.t === -2 ? ['#f3c98f', '#d9953f', '#fff'] : s.t === -4 ? ['#b8f58a', '#62c93f', '#fff'] : s.t === -5 ? ['#8a4b28', '#c27a45', '#5a2e17'] : s.t === -3 ? ['#ff9fae', '#ff3f5f', '#58b84f'] : (s.s === 'rainbow' || s.t < 0 ? null : s.t), 1);
             return this.tween(s, { sx: 0, sy: 0, a: 0 }, 150, 'inBack');
           }).then(() => { this.sprites.delete(s.id); res(); });
         });
@@ -668,6 +690,12 @@
           if (isH(r, c + 1)) { ctx.beginPath(); ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); ctx.stroke(); }
         }
       }
+      const belt = this.board && this.board.belt, bim = OB_IMG.belt;
+      if (belt && bim && bim.complete && bim.naturalWidth) belt.forEach(([r, c], i) => {
+        const [r2, c2] = belt[(i + 1) % belt.length];
+        ctx.save(); ctx.translate((c + 0.5) * cell, (r + 0.5) * cell); ctx.rotate(Math.atan2(r2 - r, c2 - c));
+        ctx.globalAlpha = 0.85; ctx.drawImage(bim, -cell / 2, -cell / 2, cell, cell); ctx.restore();
+      });
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 0, r * 8 + c + 1); }
       const list = [...this.sprites.values()];
       let bad = false;
@@ -675,6 +703,13 @@
       list.filter((s) => s.z === 0).forEach(dsp);
       list.filter((s) => s.z > 0).sort((a, b) => a.z - b.z).forEach(dsp);
       if (this.jv) for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) { const v = this.jv[r][c]; if (v > 0) drawJellyCell(ctx, c * cell, r * cell, cell, v, this.time, this.jv0[r][c], 1, r * 8 + c + 1); }
+      const portals = this.board && this.board.portals;
+      if (portals) portals.forEach(([r1, c1, r2, c2], i) => {
+        const pic = portalPic(i); if (!pic) return;
+        const w = cell * 0.92, h = cell * 0.34, spin = 1 + Math.sin(this.time * 4 + i) * 0.04;
+        ctx.drawImage(pic, (c1 + 0.5) * cell - (w * spin) / 2, (r1 + 1) * cell - h / 2, w * spin, h); // way in: bottom edge
+        ctx.drawImage(pic, (c2 + 0.5) * cell - (w * spin) / 2, r2 * cell - h / 2, w * spin, h); // way out: top edge
+      });
       ctx.restore();
       if (bad) throw new Error('sprite draw failed'); // the loop resets the context, so saved states never pile up
       for (const f of this.fxs) { if (f.t < 0) continue; ctx.save(); try { f.draw(ctx, f.t / f.life); ctx.restore(); } catch (e) { f.t = f.life; throw e; } }
@@ -722,6 +757,7 @@
       else if (s.t === -2) drawBlock(ctx, R, s.vblk || 1, cell, this.cheap, s.vblk0 || 0);
       else if (s.t === -3) drawItem(ctx, R, cell, this.time + s.ph);
       else if (s.t === -4) drawSlime(ctx, R, this.time, s.ph, cell);
+      else if (s.t === -5) drawChoc(ctx, R, cell, s.vblk || 1, s.vblk0 || 1);
       else if (s.t >= 0 && this.cache[s.t]) ctx.drawImage(this.cache[s.t][s.face], -W / 2, -W / 2, W, W);
       if (s.t >= 0 && s.vlock > 0) drawChain(ctx, R, s.vlock, cell);
       if (s.t >= 0 && s.vcd > 0) drawCd(ctx, R, s.vcd, this.time, cell);

@@ -83,14 +83,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @keyframes bob{50%{translate:-50% -6px}}
 .nm{position:absolute;left:50%;bottom:-6px;translate:-50% 0;background:rgba(255,255,255,.85);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap;z-index:2}
 .fxl{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:5}
-.scene.place{aspect-ratio:1/.8}
+.scene.place{aspect-ratio:1/.8;margin-bottom:10px}
 .scene.slide{animation:slidein .6s cubic-bezier(.3,.8,.4,1)}
 @keyframes slidein{0%{opacity:0;transform:translateX(18%) scale(.94)}100%{opacity:1;transform:none}}
 .phead{position:absolute;left:50%;top:0;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(22,32,74,.14)}
 .phead span:last-child{font-weight:800;color:var(--muted);font-size:13px}
 .pbar{width:60px;height:8px;background:#e6ebfa;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ff7a59);border-radius:99px;transition:width .8s}
-.pimg{position:absolute;inset:9% 3% 3%;display:grid;transform-origin:50% 85%}
-.pimg img{grid-area:1/1;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(20,50,90,.28))}
+.pimg{position:absolute;inset:9% 3% 3%;display:grid;overflow:visible;transform-origin:50% 85%}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(20,50,90,.28))}
 .pimg .on{transition:opacity .8s}
 .pimg.done{animation:jig 3.4s ease-in-out infinite}
 .pimg.pop{animation:rebuild .9s cubic-bezier(.3,.8,.4,1)}
@@ -377,7 +377,7 @@ body.rush .starrule{font-size:14px}
   <h2 data-i18n="custom" style="text-align:center"></h2><p data-i18n="customSub" style="text-align:center"></p>
   <h3 data-i18n="skinTitle"></h3><div class="swatch" id="skinList"></div>
   <h3 data-i18n="audioTitle"></h3><div class="swatch" id="audioList"></div>
-  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v69</p>
+  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v70</p>
   <div class="row"><button class="btn main" id="customClose" data-i18n="close"></button></div>
 </div></div>
 <div class="overlay" id="installOverlay"><div class="card" style="text-align:start">
@@ -429,9 +429,9 @@ body.rush .starrule{font-size:14px}
 </style>
 <div class="toast" id="toast"></div>
 
-<script src="core.js?v=1798750000"></script>
-<script src="levels.js?v=1798750000"></script>
-<script src="fx.js?v=1798750000"></script>
-<script src="game.js?v=1798750000"></script>
+<script src="core.js?v=1798760000"></script>
+<script src="levels.js?v=1798760000"></script>
+<script src="fx.js?v=1798760000"></script>
+<script src="game.js?v=1798760000"></script>
 </body>
 </html>

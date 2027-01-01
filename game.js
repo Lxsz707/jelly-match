@@ -184,6 +184,9 @@
   const DIFF_COLORS = ['#2fb56a', '#3b82f6', '#f08a1c', '#e0264a'];
   const diffBadge = (i) => '<span class="dbadge" style="background:' + DIFF_COLORS[diffOf(i)] + '">' + L().diff[diffOf(i)] + '</span>';
   const BOOST = { moves: 20, shuffle: 10, power: 20 }; // paid in coins; stars only rebuild the town
+  // after running out of moves: 5 more cost 25, and 5 more each time again in the same level (the in-level button stays 20)
+  const CONT_BASE = 25, CONT_STEP = 5;
+  const contPrice = () => CONT_BASE + CONT_STEP * ((state && state.conts) || 0);
   const balance = () => earned() - spent() - (save.boostSpent || 0) + (save.gift || 0);
   const BASE_N = LEVELS.length;
   const unlocked = () => { let u = 0; while (save.best[u]) u++; return u; };
@@ -1329,8 +1332,10 @@
     return parts.reduce((a, b) => a + b, 0) / parts.length;
   }
   $('btnContinue').addEventListener('click', () => {
-    if (!state || !state.over || coins() < BOOST.moves) return;
-    save.coins = coins() - BOOST.moves; renderCoins(); save.stats.lost = Math.max(0, save.stats.lost - 1); { const s = lvStat(state.idx); s.l = Math.max(0, s.l - 1); } persist();
+    const price = contPrice();
+    if (!state || !state.over || coins() < price) return;
+    state.conts = (state.conts || 0) + 1;
+    save.coins = coins() - price; renderCoins(); save.stats.lost = Math.max(0, save.stats.lost - 1); { const s = lvStat(state.idx); s.l = Math.max(0, s.l - 1); } persist();
     state.moves += 5; state.total += 5; state.over = false; busy = false; giveLife();
     $('endOverlay').classList.remove('show'); $('btnContinue').hidden = true;
     sfx.make(); renderHud(); face($('mGame'), 'happy', 1200); armHint();
@@ -1370,9 +1375,9 @@
     $('btnEndCity').textContent = t.toCity;
     $('btnEndMain').textContent = win ? t.next : t.again;
     $('btnEndMain').dataset.act = win ? 'next' : 'again';
-    const offer = !win && !why && goalProgress() >= 0.75 && coins() >= BOOST.moves;
+    const offer = !win && !why && goalProgress() >= 0.75 && coins() >= contPrice();
     $('btnContinue').hidden = !offer;
-    if (offer) $('btnContinue').textContent = t.contOffer(BOOST.moves);
+    if (offer) $('btnContinue').textContent = t.contOffer(contPrice());
     if (lastDone) {
       // finished every level: straight to the feedback window with a thank-you on top (no "try again")
       save.fbAsked = true; persist();

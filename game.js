@@ -366,7 +366,30 @@
         { c: 4, ic: '🧊', ar: 'صلّح الثلاجة', en: 'Fix the fridge', x: 56, y: 50, r: 24 },
         { c: 5, ic: '🫙', ar: 'رتّب الرفوف', en: 'Put up the shelves', x: 30, y: 38, r: 36 },
         { c: 5, ic: '🪑', ar: 'جهّز السفرة', en: 'Set the table', x: 72, y: 72, r: 34 }] },
-    // rooms 3 to 6 of the house come here with their pictures
+    { id: 'bedroom', ic: '🛏️', img: 'bedroom', room: 3, ar: 'غرفة النوم', en: 'The Bedroom', reward: { line: 1, hammer: 2, coins: 60 },
+      tasks: [
+        { c: 4, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 50, y: 25, r: 55 },
+        { c: 5, ic: '🛏️', ar: 'جدّد السرير', en: 'Make a new bed', x: 35, y: 55, r: 32 },
+        { c: 5, ic: '🚪', ar: 'صلّح الدولاب والمراية', en: 'Fix the wardrobe and mirror', x: 72, y: 45, r: 30 },
+        { c: 6, ic: '🧶', ar: 'افرش الأرضية', en: 'Lay the floor rug', x: 55, y: 78, r: 36 }] },
+    { id: 'bath', ic: '🛁', img: 'bath', room: 4, ar: 'الحمّام', en: 'The Bathroom', reward: { bomb: 2, line: 1, coins: 60 },
+      tasks: [
+        { c: 4, ic: '🧼', ar: 'بدّل البلاط', en: 'Replace the tiles', x: 50, y: 28, r: 55 },
+        { c: 5, ic: '🛁', ar: 'صلّح البانيو', en: 'Fix the bathtub', x: 28, y: 55, r: 32 },
+        { c: 5, ic: '🪞', ar: 'ركّب المغسلة والمراية', en: 'Fit the sink and mirror', x: 68, y: 48, r: 28 },
+        { c: 6, ic: '🧽', ar: 'نظّف الأرضية', en: 'Clean the floor', x: 55, y: 78, r: 36 }] },
+    { id: 'kids', ic: '🧸', img: 'kids', room: 5, ar: 'غرفة الأطفال', en: 'The Kids Room', reward: { hammer: 2, bomb: 1, coins: 70 },
+      tasks: [
+        { c: 5, ic: '🎨', ar: 'لوّن الجدران', en: 'Paint the walls', x: 40, y: 28, r: 48 },
+        { c: 5, ic: '🧸', ar: 'رتّب الألعاب', en: 'Tidy the toys', x: 55, y: 50, r: 32 },
+        { c: 6, ic: '⛺', ar: 'نصّب الخيمة', en: 'Put up the tent', x: 78, y: 60, r: 26 },
+        { c: 6, ic: '🚗', ar: 'صلّح سرير السيارة', en: 'Fix the car bed', x: 35, y: 70, r: 38 }] },
+    { id: 'roof', ic: '🌙', img: 'roof', room: 6, ar: 'السطح', en: 'The Rooftop', reward: { line: 2, bomb: 2, hammer: 1, coins: 80 },
+      tasks: [
+        { c: 5, ic: '⛱️', ar: 'ركّب المظلة', en: 'Put up the canopy', x: 42, y: 25, r: 40 },
+        { c: 6, ic: '🛋️', ar: 'رتّب الجلسة', en: 'Set up the seating', x: 45, y: 45, r: 32 },
+        { c: 6, ic: '🪴', ar: 'ازرع وعلّق الأنوار', en: 'Plants and lights', x: 70, y: 50, r: 34 },
+        { c: 7, ic: '🧱', ar: 'رمّم الجدار والأرضية', en: 'Repair the wall and floor', x: 45, y: 80, r: 42 }] },
     { id: 'bakery', ic: '🥐', img: 'bakery', legacy: 'bakery', ar: 'المخبز', en: 'The Bakery', tasks: [{ c: 8, ic: '🥐', ar: 'افتح المخبز', en: 'Open the bakery' }] },
     { id: 'cafe', ic: '☕', img: 'cafe', legacy: 'cafe', ar: 'المقهى', en: 'The Cafe', tasks: [{ c: 12, ic: '☕', ar: 'افتح المقهى', en: 'Open the cafe' }] },
     { id: 'library', ic: '📚', img: 'library', legacy: 'library', ar: 'المكتبة', en: 'The Library', tasks: [{ c: 16, ic: '📚', ar: 'افتح المكتبة', en: 'Open the library' }] }

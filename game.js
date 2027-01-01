@@ -36,7 +36,7 @@
       perk_garden: 'الحديقة تجمّل مدينتك', perk_library: 'المكتبة تعطيك ٥ عملات زيادة كل ما تفوز', perk_bakery: 'المخبز يعطيك ماسح جاهز بأول كل مرحلة', perk_cafe: 'المقهى يزيد ٢ حركة بكل مرحلة',
       sweetInfo: 'الحركات الباقية تتحول مفرقعات وتنفجر لك!',
       livesNone: 'خلصت أرواحك 💔', livesNext: (t) => 'روح جديدة بعد ' + t, livesRefill: (n) => 'عبّي الأرواح · ' + n + ' 🪙', livesWait: 'أنتظر', livesLeft: (n) => 'باقي لك ' + n + ' ❤️', livesFull: 'الأرواح كاملة ❤️', lifeBack: 'رجعت لك روح ❤️ تقدر تلعب', livesHow: 'تخسر روح بس لما تخسر مرحلة، وترجع لك روح كل دقيقتين. تحدي ٦٠ ثانية مجاني دايم.',
-      preSub: 'تبي مساعدة قبل ما تبدأ؟ اختياري', pre_line: 'ماسح جاهز', pre_bomb: 'قنبلة جاهزة', pre_hammer: 'مطرقة', preStart: 'ابدأ', hammerTip: 'اضغط على أي قطعة وتنكسر، بدون ما تخسر حركة', back: 'رجوع',
+      preSub: 'تبي مساعدة قبل ما تبدأ؟ اختياري', preKeep: 'اختيارك يبقى للمراحل الجاية، وتقدر تلغيه بضغطة', preHave: (n) => 'عندك ' + n, preFree: (s) => 'مجاني ⏱ ' + s, roomOf: (n, N) => 'غرفة ' + n + ' من ' + N, backTo: (p) => '↩ رجوع لـ' + p, placeDoneSay: (p) => 'تم! ' + p + ' صار يجنن ✨', taskCan: (k) => 'نجومك تكفي! اضغط «' + k + '»', taskNeed: (n, k) => 'باقي لك ' + n + ' ⭐ عشان «' + k + '». العب مراحل واجمع نجوم', taskDone: (k) => 'حلو! خلّصنا «' + k + '»', nextPlace: (p) => 'يلا نروح لـ' + p + '!', placeReward: (p) => 'خلّصت ' + p + '! هذي جائزتك', houseGift: 'خلّصت البيت كامل! هدية كبيرة لك', rwOk: 'استلم', freeFor: (ic, m) => ic + ' مجاني ' + m + ' دقيقة', tutTask: 'عندك نجوم تكفي! اضغط هنا وصلّح أول شي', pre_line: 'ماسح جاهز', pre_bomb: 'قنبلة جاهزة', pre_hammer: 'مطرقة', preStart: 'ابدأ', hammerTip: 'اضغط على أي قطعة وتنكسر، بدون ما تخسر حركة', back: 'رجوع',
       starRule: (a, b) => '٣ نجوم: يبقى لك ' + a + ' حركات أو أكثر · نجمتين: ' + b + ' أو أكثر',
       allDone: 'خلصت كل المراحل! 🎉', allDoneText: 'شكراً من قلبي على اللعب! المراحل الجاية تتولد لك بلا نهاية وكل دورة أصعب. رأيك يفرق معي، اكتب لي ملاحظاتك.',
       contOffer: (n) => 'كمّل بخمس حركات · ' + n + ' 🪙', noCoins: 'ما عندك عملات كفاية، تجيك من الفوز والهدية اليومية', coinsGot: (n) => '+' + n + ' عملة 🪙', mercy: 'مساعدة صغيرة: حركتين زيادة لهالمرحلة', bMoves: 'خمس حركات', bShuffle: 'خلط', bPower: 'عنصر مميز', noStars: 'ما عندك نجوم كفاية', noShuffle: 'ما قدرت أخلط اللوحة، ما انخصم شي',
@@ -101,7 +101,7 @@
       perk_garden: 'The Garden beautifies your town', perk_library: 'The Library gives you 5 extra coins every win', perk_bakery: 'The Bakery gives you a line clearer at the start of every level', perk_cafe: 'The Cafe adds 2 moves to every level',
       sweetInfo: 'Your leftover moves turn into blasters and go off!',
       livesNone: 'Out of lives 💔', livesNext: (t) => 'Next life in ' + t, livesRefill: (n) => 'Refill lives · ' + n + ' 🪙', livesWait: 'I\'ll wait', livesLeft: (n) => n + ' ❤️ left', livesFull: 'Lives full ❤️', lifeBack: 'A life is back ❤️ you can play', livesHow: 'You only lose a life when you lose a level, and one comes back every 2 minutes. The 60-second challenge is always free.',
-      preSub: 'Want some help before you start? Optional', pre_line: 'Line clearer', pre_bomb: 'Bomb', pre_hammer: 'Hammer', preStart: 'Start', hammerTip: 'Tap any piece to smash it, without using a move', back: 'Back',
+      preSub: 'Want some help before you start? Optional', preKeep: 'Your picks stay for the next levels. Tap to unpick', preHave: (n) => 'You have ' + n, preFree: (s) => 'Free ⏱ ' + s, roomOf: (n, N) => 'Room ' + n + ' of ' + N, backTo: (p) => '↩ Back to ' + p, placeDoneSay: (p) => 'Done! ' + p + ' looks amazing ✨', taskCan: (k) => 'You have enough stars! Tap “' + k + '”', taskNeed: (n, k) => n + ' more ⭐ for “' + k + '”. Play levels to earn stars', taskDone: (k) => 'Nice! “' + k + '” is done', nextPlace: (p) => 'On to ' + p + '!', placeReward: (p) => p + ' is finished! Here is your reward', houseGift: 'The whole house is finished! A big gift for you', rwOk: 'Collect', freeFor: (ic, m) => ic + ' free for ' + m + ' min', tutTask: 'You have enough stars! Tap here to fix the first thing', pre_line: 'Line clearer', pre_bomb: 'Bomb', pre_hammer: 'Hammer', preStart: 'Start', hammerTip: 'Tap any piece to smash it, without using a move', back: 'Back',
       starRule: (a, b) => '3 stars: ' + a + ' or more moves left · 2 stars: ' + b + ' or more',
       allDone: 'You finished every level! 🎉', allDoneText: 'Thank you so much for playing! New levels keep coming without end, each round a bit harder. Your opinion matters, please share your feedback.',
       contOffer: (n) => 'Keep going: 5 moves · ' + n + ' 🪙', noCoins: 'Not enough coins. Win levels and claim the daily gift to earn more', coinsGot: (n) => '+' + n + ' coins 🪙', mercy: 'A little help: 2 extra moves for this level', bMoves: '+5 moves', bShuffle: 'Shuffle', bPower: 'Power-up', noStars: 'Not enough stars', noShuffle: 'Could not shuffle, nothing was charged',
@@ -179,7 +179,8 @@
   };
   const L = () => T[save.lang];
   const earned = () => Object.values(save.best).reduce((a, b) => a + b, 0);
-  const spent = () => BUILD.reduce((a, id) => a + (save.restored[id] ? (save.paid && save.paid[id] !== undefined ? save.paid[id] : OLD_COST[id]) : 0), 0);
+  const spent = () => BUILD.reduce((a, id) => a + (save.restored[id] ? (save.paid && save.paid[id] !== undefined ? save.paid[id] : OLD_COST[id]) : 0), 0) + (save.wpPaid || 0);
+  save.inv = save.inv || { line: 0, bomb: 0, hammer: 0 }; save.prePick = save.prePick || {};
   const diffOf = (i) => (i >= LEVELS.length ? ((i - LEVELS.length) % 10 < 5 ? 2 : 3) : i >= 50 ? ([64, 74, 84, 94].includes(i) ? 0 : (i + 1) % 10 === 0 ? 3 : (i + 1) % 10 >= 7 || (i + 1) % 10 === 5 ? 2 : 1) : i < 10 ? 0 : i < 20 ? 1 : i < 25 ? 2 : i < 30 ? 3 : i < 35 ? 2 : i < 40 ? 3 : i < 45 ? 2 : 3);
   const DIFF_COLORS = ['#2fb56a', '#3b82f6', '#f08a1c', '#e0264a'];
   const diffBadge = (i) => '<span class="dbadge" style="background:' + DIFF_COLORS[diffOf(i)] + '">' + L().diff[diffOf(i)] + '</span>';
@@ -307,7 +308,6 @@
     document.documentElement.dir = save.lang === 'ar' ? 'rtl' : 'ltr';
     $('btnLang').textContent = save.lang === 'ar' ? 'EN' : 'عربي';
     $$('[data-i18n]').forEach((el) => { const v = t[el.dataset.i18n]; if (typeof v === 'string') el.textContent = v; });
-    $$('.bld').forEach((b) => { b.querySelector('.nm').textContent = t[b.dataset.id]; });
     $('btnPlay').textContent = t.play(save.cur + 1);
     $('lvl').innerHTML = t.level(state ? state.idx + 1 : save.cur + 1) + ' ' + diffBadge(state ? state.idx : save.cur);
     $('btnSound').innerHTML = '<svg class="ic"><use href="#' + (save.sound ? 'i-snd' : 'i-mute') + '"/></svg>';
@@ -341,23 +341,103 @@
 
   /* ---------------- city ---------------- */
   function say(txt) { $('bubble').textContent = txt; }
+  /* ---------------- the world: places fixed up one task at a time with stars ----------------
+     The fountain first, then the house from outside, then its rooms one by one, then the old street.
+     Old saves: a building restored before keeps counting as done (fountain = the old garden). */
+  const PLACES = [
+    { id: 'fountain', ic: '⛲', img: 'garden', legacy: 'garden', ar: 'النافورة', en: 'The Fountain',
+      tasks: [{ c: 3, ic: '⛲', ar: 'شغّل النافورة', en: 'Turn on the fountain' }] },
+    { id: 'house', ic: '🏠', img: 'house', ar: 'البيت', en: 'The House', reward: { line: 1, bomb: 1, hammer: 1, coins: 40 },
+      tasks: [
+        { c: 3, ic: '🧹', ar: 'نظّف الساحة', en: 'Clear the yard', x: 50, y: 84, r: 46 },
+        { c: 3, ic: '🪟', ar: 'صلّح الشبابيك', en: 'Fix the windows', x: 36, y: 48, r: 30 },
+        { c: 3, ic: '🚪', ar: 'ركّب الباب', en: 'Fit the door', x: 62, y: 62, r: 22 },
+        { c: 4, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 68, y: 48, r: 34 },
+        { c: 4, ic: '🏚️', ar: 'صلّح السقف', en: 'Fix the roof', x: 50, y: 20, r: 48 }] },
+    { id: 'majlis', ic: '🛋️', img: 'majlis', room: 1, ar: 'المجلس', en: 'The Majlis', reward: { hammer: 1, bomb: 1, coins: 50 },
+      tasks: [
+        { c: 3, ic: '🧱', ar: 'نظّف الجدران', en: 'Clean the walls', x: 50, y: 26, r: 52 },
+        { c: 4, ic: '🪟', ar: 'صلّح الشباك', en: 'Fix the window', x: 72, y: 40, r: 26 },
+        { c: 4, ic: '🧶', ar: 'افرش الزولية', en: 'Lay the carpet', x: 50, y: 74, r: 38 },
+        { c: 5, ic: '☕', ar: 'رتّب الجلسة والدلّة', en: 'Set the cushions and coffee', x: 56, y: 56, r: 44 }] },
+    { id: 'kitchen', ic: '🍳', img: 'kitchen', room: 2, ar: 'المطبخ', en: 'The Kitchen', reward: { line: 2, bomb: 1, coins: 50 },
+      tasks: [
+        { c: 4, ic: '🔥', ar: 'صلّح الفرن', en: 'Fix the stove', x: 38, y: 62, r: 26 },
+        { c: 4, ic: '🧊', ar: 'صلّح الثلاجة', en: 'Fix the fridge', x: 56, y: 50, r: 24 },
+        { c: 5, ic: '🫙', ar: 'رتّب الرفوف', en: 'Put up the shelves', x: 30, y: 38, r: 36 },
+        { c: 5, ic: '🪑', ar: 'جهّز السفرة', en: 'Set the table', x: 72, y: 72, r: 34 }] },
+    // rooms 3 to 6 of the house come here with their pictures
+    { id: 'bakery', ic: '🥐', img: 'bakery', legacy: 'bakery', ar: 'المخبز', en: 'The Bakery', tasks: [{ c: 8, ic: '🥐', ar: 'افتح المخبز', en: 'Open the bakery' }] },
+    { id: 'cafe', ic: '☕', img: 'cafe', legacy: 'cafe', ar: 'المقهى', en: 'The Cafe', tasks: [{ c: 12, ic: '☕', ar: 'افتح المقهى', en: 'Open the cafe' }] },
+    { id: 'library', ic: '📚', img: 'library', legacy: 'library', ar: 'المكتبة', en: 'The Library', tasks: [{ c: 16, ic: '📚', ar: 'افتح المكتبة', en: 'Open the library' }] }
+  ];
+  const HOUSE_ROOMS = 6;
+  save.wp = save.wp || {};
+  const nm = (o) => o[save.lang] || o.ar;
+  const doneN = (p) => (p.legacy ? (save.restored[p.legacy] ? 1 : 0) : Math.min(p.tasks.length, save.wp[p.id] || 0));
+  const placeDone = (p) => doneN(p) >= p.tasks.length;
+  const curPlace = () => PLACES.findIndex((p) => !placeDone(p));
+  let viewIdx = -1; // which place the city shows (-1: the one being worked on)
+  const shownIdx = () => { const c = curPlace(); if (viewIdx >= 0 && (viewIdx <= c || c < 0 || placeDone(PLACES[viewIdx]))) return viewIdx; return c < 0 ? PLACES.length - 1 : c; };
+
+  function revealMask(p, n, grow) {
+    // each finished task uncovers its part of the fixed-up picture; all done = the whole picture
+    if (n >= p.tasks.length) return 'none';
+    if (p.tasks.length === 1 || !n) return 'linear-gradient(transparent,transparent)';
+    const parts = [];
+    for (let i = 0; i < n; i++) {
+      const k = p.tasks[i], f = i === n - 1 && grow !== undefined ? grow : 1, r = (k.r || 36) * f;
+      parts.push('radial-gradient(ellipse ' + r + '% ' + r + '% at ' + (k.x || 50) + '% ' + (k.y || 50) + '%, #000 55%, transparent 100%)');
+    }
+    return parts.join(',');
+  }
+  function setMask(el, m) { el.style.webkitMaskImage = m; el.style.maskImage = m; }
+  function paintPlace(i, anim) {
+    const p = PLACES[i], n = doneN(p), on = $('plOn'), off = $('plOff'), box = $('plImg');
+    const src = 'img/' + p.img;
+    if (off.dataset.src !== src) {
+      box.classList.remove('noimg'); off.dataset.src = src;
+      off.onerror = on.onerror = () => box.classList.add('noimg');
+      off.src = src + '_off.webp?v=1'; on.src = src + '_on.webp?v=1';
+      $('plEmoji').textContent = p.ic;
+    }
+    box.classList.toggle('done', n >= p.tasks.length);
+    if (p.tasks.length === 1) { setMask(on, 'none'); on.style.opacity = n ? 1 : 0; }
+    else { on.style.opacity = 1; if (!anim) setMask(on, revealMask(p, n)); }
+    $('plName').textContent = p.ic + ' ' + nm(p) + (p.room ? ' · ' + L().roomOf(p.room, HOUSE_ROOMS) : '');
+    $('plProg').textContent = n + '/' + p.tasks.length;
+    $('plBar').style.width = (100 * n) / p.tasks.length + '%';
+  }
+  function growReveal(i) {
+    const p = PLACES[i], n = doneN(p), on = $('plOn'), t0 = performance.now();
+    if (p.tasks.length === 1 || n >= p.tasks.length) { setMask(on, 'none'); on.style.opacity = 1; return; }
+    const step = (now) => {
+      const f = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - f, 3);
+      setMask(on, revealMask(p, n, e));
+      if (f < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function renderMap() {
+    const c = curPlace(), si = shownIdx();
+    $('pmap').innerHTML = PLACES.map((p, i) => { const lock = c >= 0 && i > c && !placeDone(p); return '<button class="pdot' + (placeDone(p) ? ' ok' : '') + (i === c ? ' cur' : '') + (i === si ? ' sel' : '') + (lock ? ' lock' : '') + '" data-i="' + i + '" aria-label="' + nm(p) + '">' + (lock ? '🔒' : p.ic) + '</button>'; }).join('');
+  }
   function renderCity() {
     const t = L(), bal = balance();
     $('bal').textContent = bal; renderCoins(); renderLives();
-    $$('.bld').forEach((b) => {
-      const id = b.dataset.id, done = !!save.restored[id];
-      b.classList.toggle('done', done);
-      b.classList.toggle('can', !done && bal >= COST[id]);
-      b.querySelector('.tag b').textContent = COST[id];
-      b.setAttribute('aria-label', t[id] + (done ? '' : ' · ' + COST[id]));
-    });
-    const left = BUILD.filter((id) => !save.restored[id]);
-    if (!left.length) say(t.all);
+    const c = curPlace(), si = shownIdx();
+    paintPlace(si);
+    renderMap();
+    const tb = $('plTask');
+    if (c < 0) { tb.hidden = true; say(t.all); }
+    else if (si !== c) { tb.hidden = false; tb.classList.remove('can'); tb.innerHTML = t.backTo(nm(PLACES[c])); say(t.placeDoneSay(nm(PLACES[si]))); }
     else {
-      const aff = left.find((id) => bal >= COST[id]);
-      if (aff) say(t.can(t[aff]));
+      const p = PLACES[c], k = p.tasks[doneN(p)];
+      tb.hidden = false; tb.classList.toggle('can', bal >= k.c);
+      tb.innerHTML = '<span>' + k.ic + ' ' + nm(k) + '</span><b>⭐ ' + k.c + '</b>';
+      if (bal >= k.c) say(t.taskCan(nm(k)));
       else if (!earned()) say(t.start);
-      else { const nx = left[0]; say(t.need(COST[nx] - bal, t[nx])); }
+      else say(t.taskNeed(k.c - bal, nm(k)));
     }
     $('btnPlay').textContent = t.play(save.cur + 1);
     renderRank(); msBadge();
@@ -365,6 +445,60 @@
     rb.classList.toggle('lock', !open);
     rb.textContent = open ? '⚡ ' + t.rushBtn + (save.rushBest ? ' · 🏆 ' + save.rushBest : '') : t.rushLockBtn;
   }
+  function giveReward(r) {
+    const inv = save.inv;
+    ['line', 'bomb', 'hammer'].forEach((k) => { if (r[k]) inv[k] = (inv[k] || 0) + r[k]; });
+    if (r.coins) save.coins = coins() + r.coins;
+    if (r.free) { save.free = save.free || {}; Object.keys(r.free).forEach((k) => { save.free[k] = Math.max(Date.now(), save.free[k] || 0) + r.free[k] * 60000; }); }
+  }
+  function rewardText(r) {
+    const t = L(), out = [];
+    ['line', 'bomb', 'hammer'].forEach((k) => { if (r[k]) out.push(PRE_ICON[k] + ' ×' + r[k]); });
+    if (r.coins) out.push('🪙 ' + r.coins);
+    if (r.free) Object.keys(r.free).forEach((k) => out.push(t.freeFor(k === 'lives' ? '❤️ ∞' : PRE_ICON[k], r.free[k])));
+    return out.join('  ·  ');
+  }
+  function showReward(title, r, then) {
+    $('rwTitle').textContent = title; $('rwList').textContent = rewardText(r); $('rwOk').textContent = L().rwOk;
+    $('rwOverlay').classList.add('show'); confetti(50); sfx.make();
+    $('rwOk').onclick = () => { $('rwOverlay').classList.remove('show'); if (then) then(); };
+  }
+  function onTask() {
+    ensureAudio();
+    const t = L(), c = curPlace();
+    if (c < 0) return;
+    if (shownIdx() !== c) { viewIdx = -1; renderCity(); return; }
+    const p = PLACES[c], k = p.tasks[doneN(p)];
+    if (balance() < k.c) { say(t.taskNeed(k.c - balance(), nm(k))); face($('mCity'), 'sad', 1500); hop($('mCity')); return; }
+    if (p.legacy) { save.restored[p.legacy] = true; save.paid[p.legacy] = k.c; }
+    else { save.wp[p.id] = doneN(p) + 1; save.wpPaid = (save.wpPaid || 0) + k.c; }
+    const finished = placeDone(p);
+    let houseDone = false;
+    if (finished && p.reward) giveReward(p.reward);
+    if (finished && p.room) {
+      const rooms = PLACES.filter((q) => q.room && placeDone(q)).length;
+      if (rooms >= HOUSE_ROOMS && !save.houseGift) { save.houseGift = 1; houseDone = true; giveReward(HOUSE_GIFT); }
+    }
+    persist();
+    sfx.build(); sparkle($('plImg'), 26);
+    paintPlace(c, true); growReveal(c);
+    const bx = $('plImg'); bx.classList.remove('pop'); void bx.offsetWidth; bx.classList.add('pop'); setTimeout(() => bx.classList.remove('pop'), 1000);
+    face($('mCity'), 'celebrate', 2400); hop($('mCity'));
+    const bp = $('starPill'); bp.classList.remove('bump'); void bp.offsetWidth; bp.classList.add('bump');
+    renderCity();
+    if (!finished) { say(t.taskDone(nm(k))); return; }
+    confetti(40);
+    say(t.placeDoneSay(nm(p)) + (p.legacy && t['perk_' + p.legacy] ? ' ' + t['perk_' + p.legacy] : ''));
+    viewIdx = c; renderCity();
+    const next = () => setTimeout(() => {
+      viewIdx = -1; const n = curPlace();
+      const sc = $('scene'); sc.classList.remove('slide'); void sc.offsetWidth; sc.classList.add('slide');
+      renderCity(); if (n >= 0) say(t.nextPlace(nm(PLACES[n])));
+    }, 1400);
+    const after = () => { if (houseDone) showReward(t.houseGift, HOUSE_GIFT, next); else next(); };
+    if (p.reward) setTimeout(() => showReward(t.placeReward(nm(p)), p.reward, after), 1100); else after();
+  }
+  const HOUSE_GIFT = { free: { lives: 20, bomb: 15, line: 15 } };
   function sparkle(el, n) {
     const fxl = $('fxl'), sr = $('scene').getBoundingClientRect(), br = el.getBoundingClientRect();
     const cx = br.left - sr.left + br.width / 2, cy = br.top - sr.top + br.height * 0.55;
@@ -383,20 +517,6 @@
       c.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: 'translate(' + (Math.random() * 120 - 60) + 'px,' + (innerHeight + 40) + 'px) rotate(' + (Math.random() * 720) + 'deg)', opacity: 1 }], { duration: 1600 + Math.random() * 1200, delay: Math.random() * 500, easing: 'ease-in' }).onfinish = () => c.remove();
     }
   }
-  function onBuilding(b) {
-    ensureAudio();
-    const id = b.dataset.id, t = L();
-    if (save.restored[id]) { say(t.done(t[id]) + ' ' + t['perk_' + id]); face($('mCity'), 'wink'); hop($('mCity')); return; }
-    if (balance() < COST[id]) { say(t.need(COST[id] - balance(), t[id]) + ' ' + t['perk_' + id]); face($('mCity'), 'sad', 1500); hop($('mCity')); return; }
-    save.restored[id] = true; save.paid[id] = COST[id]; persist();
-    sfx.build(); sparkle(b, 26); confetti(34);
-    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('done', 'pop');
-    face($('mCity'), 'celebrate', 2400); hop($('mCity'));
-    setTimeout(() => b.classList.remove('pop'), 1000);
-    const bp = $('starPill'); bp.classList.remove('bump'); void bp.offsetWidth; bp.classList.add('bump');
-    renderCity();
-  }
-
   /* ---------------- stage / layout ---------------- */
   const stage = new F.Stage($('cv'));
   const PANEL_PAD = 6;
@@ -799,10 +919,10 @@
       coachShow({ rect: () => elRect($('btnPlay')), text: t.tutPlay, soft: true, hand: 'tap' });
       return;
     }
-    const can = $$('.bld.can')[0];
+    const can = $('plTask').classList.contains('can') && !$('plTask').hidden ? $('plTask') : null;
     if (can && !tut().build) {
       tut().build = 1; persist();
-      coachShow({ rect: () => elRect(can), text: t.can(t[can.dataset.id]), soft: true, hand: 'tap' });
+      coachShow({ rect: () => elRect(can), text: t.tutTask, soft: true, hand: 'tap' });
       return;
     }
     if (rushOpen() && !tut().rush) {
@@ -902,8 +1022,11 @@
 
   /* ---------------- lives: 5, one lost per lost level, one back every 2 minutes ---------------- */
   const LIVES_MAX = 5, LIFE_MS = 120000, LIFE_REFILL = 30;
+  const freeLeft = (k) => Math.max(0, ((save.free || {})[k] || 0) - Date.now());
+  const mmss = (ms) => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   function lives() {
     const now = Date.now();
+    if (freeLeft('lives')) { save.lives = LIVES_MAX; save.livesT = now; return LIVES_MAX; }
     if (typeof save.lives !== 'number') { save.lives = LIVES_MAX; save.livesT = now; }
     if (save.lives >= LIVES_MAX) { save.lives = LIVES_MAX; save.livesT = now; return save.lives; }
     const n = Math.floor((now - (save.livesT || now)) / LIFE_MS);
@@ -914,11 +1037,13 @@
     const s = Math.ceil(Math.max(0, LIFE_MS - (Date.now() - save.livesT)) / 1000);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
-  function loseLife() { if (lives() >= LIVES_MAX) save.livesT = Date.now(); save.lives = Math.max(0, save.lives - 1); persist(); renderLives(); }
+  function loseLife() { if (freeLeft('lives')) return; if (lives() >= LIVES_MAX) save.livesT = Date.now(); save.lives = Math.max(0, save.lives - 1); persist(); renderLives(); }
   function giveLife() { save.lives = Math.min(LIVES_MAX, lives() + 1); persist(); renderLives(); }
   function renderLives() {
     const n = lives();
-    $('livesN').textContent = n; $('livesT').textContent = n >= LIVES_MAX ? '' : lifeWait();
+    const fl = freeLeft('lives');
+    $('livesN').textContent = fl ? '∞' : n; $('livesT').textContent = fl ? mmss(fl) : n >= LIVES_MAX ? '' : lifeWait();
+    if ($('preOverlay').classList.contains('show') && (freeLeft('bomb') || freeLeft('line') || prePickFree)) renderPre();
     if ($('livesOverlay').classList.contains('show')) {
       if (n > 0) { $('livesOverlay').classList.remove('show'); toast(L().lifeBack, 2600); }
       else $('lvNext').textContent = L().livesNext(lifeWait());
@@ -942,38 +1067,54 @@
 
   /* ---------------- before a level: optional boosters bought with coins ---------------- */
   const PRE = { line: 15, bomb: 20, hammer: 15 }, PRE_ICON = { line: '↔️', bomb: '💣', hammer: '🔨' };
-  let preIdx = 0, prePick = {};
-  const preCost = () => Object.keys(prePick).reduce((a, k) => a + (prePick[k] ? PRE[k] : 0), 0);
+  var prePickFree = false; let preIdx = 0, prePick = {}; // prePick[k]: 'free' | 'inv' (from stock) | 'coin' (bought now)
+  const preCost = () => Object.keys(prePick).reduce((a, k) => a + (prePick[k] === 'coin' ? PRE[k] : 0), 0);
   function playLevel(idx) {
     ensureAudio();
     if (lives() <= 0) { openLives(); return; }
     if (idx < 5) { startLevel(idx); return; } // the first levels start straight away, while players learn
-    preIdx = idx; prePick = {}; renderPre();
+    preIdx = idx; prePick = {};
+    // what was picked last time stays picked: from the stock while it lasts, then bought with coins (the price shows on the start button)
+    Object.keys(PRE).forEach((k) => { if (freeLeft(k)) prePick[k] = 'free'; else if (save.prePick[k] && save.inv[k] > 0) prePick[k] = 'inv'; else if (save.prePick[k] && coins() >= preCost() + PRE[k]) prePick[k] = 'coin'; });
+    renderPre();
     $('endOverlay').classList.remove('show'); $('preOverlay').classList.add('show');
   }
   function renderPre() {
     const t = L();
-    $('preTitle').textContent = t.level(preIdx + 1); $('preSub').textContent = t.preSub; $('preBack').textContent = t.back;
+    $('preTitle').textContent = t.level(preIdx + 1); $('preSub').textContent = t.preSub; $('preBack').textContent = t.back; $('preKeep').textContent = t.preKeep;
+    prePickFree = false;
     Object.keys(PRE).forEach((k) => {
-      const b = $('pre_' + k);
-      b.innerHTML = '<span class="pi">' + PRE_ICON[k] + '</span>' + t['pre_' + k] + '<small>' + PRE[k] + ' 🪙</small>';
-      b.classList.toggle('on', !!prePick[k]);
+      const b = $('pre_' + k), fl = freeLeft(k), n = save.inv[k] || 0;
+      if (fl) { prePick[k] = 'free'; prePickFree = true; } else if (prePick[k] === 'free') prePick[k] = false;
+      const left = n - (prePick[k] === 'inv' ? 1 : 0);
+      const sub = fl ? t.preFree(mmss(fl)) : prePick[k] === 'inv' || n > 0 ? t.preHave(left) : PRE[k] + ' 🪙';
+      b.innerHTML = '<span class="pi">' + PRE_ICON[k] + (n > 0 && !fl ? '<i class="cnt">' + n + '</i>' : '') + '</span>' + t['pre_' + k] + '<small>' + sub + '</small>';
+      b.classList.toggle('on', !!prePick[k]); b.classList.toggle('free', !!fl);
     });
-    const cost = preCost();
-    $('preStart').textContent = cost ? t.preStart + ' · ' + cost + ' 🪙' : t.preStart;
+    const cost = preCost(), icons = Object.keys(PRE).filter((k) => prePick[k]).map((k) => PRE_ICON[k]).join('');
+    $('preStart').textContent = t.preStart + (icons ? ' ' + icons : '') + (cost ? ' · ' + cost + ' 🪙' : '');
   }
   Object.keys(PRE).forEach((k) => $('pre_' + k).addEventListener('click', () => {
-    if (prePick[k]) prePick[k] = false;
+    if (prePick[k] === 'free') return;
+    if (prePick[k]) { save.prePick[k] = false; prePick[k] = false; }
+    else if (save.inv[k] > 0) { prePick[k] = 'inv'; save.prePick[k] = true; }
     else if (coins() < preCost() + PRE[k]) { toast(L().noCoins, 3000); return; }
-    else prePick[k] = true;
-    sfx.click && sfx.click(); renderPre();
+    else { prePick[k] = 'coin'; save.prePick[k] = true; }
+    persist(); sfx.click && sfx.click(); renderPre();
   }));
   $('preStart').addEventListener('click', () => {
     const cost = preCost();
     if (coins() < cost) { toast(L().noCoins, 3000); return; }
-    if (cost) { save.coins = coins() - cost; persist(); renderCoins(); }
+    if (cost) save.coins = coins() - cost;
+    const picks = {};
+    Object.keys(PRE).forEach((k) => {
+      if (!prePick[k]) return;
+      if (prePick[k] === 'inv') { if (!(save.inv[k] > 0)) return; save.inv[k]--; }
+      picks[k] = true;
+    });
+    persist(); renderCoins();
     $('preOverlay').classList.remove('show');
-    startLevel(preIdx, Object.assign({}, prePick));
+    startLevel(preIdx, picks);
   });
   $('preBack').addEventListener('click', () => {
     $('preOverlay').classList.remove('show');
@@ -1391,7 +1532,8 @@
   }
 
   /* ---------------- buttons ---------------- */
-  $$('.bld').forEach((b) => b.addEventListener('click', () => onBuilding(b)));
+  $('plTask').addEventListener('click', onTask);
+  $('pmap').addEventListener('click', (e) => { const b = e.target.closest('.pdot'); if (!b || b.classList.contains('lock')) return; const i = +b.dataset.i; viewIdx = i === curPlace() ? -1 : i; renderCity(); });
   $('btnPlay').addEventListener('click', () => playLevel(save.cur));
 
   /* ---------------- pause ---------------- */

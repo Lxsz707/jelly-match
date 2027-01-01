@@ -83,6 +83,27 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @keyframes bob{50%{translate:-50% -6px}}
 .nm{position:absolute;left:50%;bottom:-6px;translate:-50% 0;background:rgba(255,255,255,.85);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap;z-index:2}
 .fxl{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:5}
+.scene.place{aspect-ratio:1/.8}
+.scene.slide{animation:slidein .6s cubic-bezier(.3,.8,.4,1)}
+@keyframes slidein{0%{opacity:0;transform:translateX(18%) scale(.94)}100%{opacity:1;transform:none}}
+.phead{position:absolute;left:50%;top:0;translate:-50% 0;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 rgba(22,32,74,.14)}
+.phead span:last-child{font-weight:800;color:var(--muted);font-size:13px}
+.pbar{width:60px;height:8px;background:#e6ebfa;border-radius:99px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb347,#ff7a59);border-radius:99px;transition:width .8s}
+.pimg{position:absolute;inset:9% 3% 3%;display:grid;transform-origin:50% 85%}
+.pimg img{grid-area:1/1;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 6px rgba(20,50,90,.28))}
+.pimg .on{transition:opacity .8s}
+.pimg.done{animation:jig 3.4s ease-in-out infinite}
+.pimg.pop{animation:rebuild .9s cubic-bezier(.3,.8,.4,1)}
+.pemoji{display:none;grid-area:1/1;place-self:center;font-size:120px;filter:grayscale(.7) opacity(.7)}
+.pimg.noimg img{display:none}.pimg.noimg .pemoji{display:block}.pimg.noimg.done .pemoji{filter:none}
+.pmap{display:flex;justify-content:center;gap:6px;margin:0 0 4px;flex-wrap:wrap}
+.pdot{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:17px;padding:0;box-shadow:0 2px 0 rgba(22,32,74,.15);opacity:.9}
+.pdot.ok{background:#d9f7d4}.pdot.lock{background:#e9ecf5;font-size:13px;opacity:.6}
+.pdot.cur{background:#fff0bf;animation:bob2 1.2s ease-in-out infinite}.pdot.sel{outline:3px solid var(--accent)}
+@keyframes bob2{50%{transform:translateY(-3px)}}
+.btn.task{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:340px;font-size:17px}
+.btn.task b{background:rgba(255,255,255,.7);border-radius:999px;padding:0 10px}
+.btn.task.can{background:var(--accent);color:var(--accent-ink);animation:cpulse 1.4s infinite}
 .spk{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(#fff,#ffe27a 55%,transparent 70%);border-radius:50%}
 .crow{display:flex;align-items:center;gap:10px}
 .mascot{width:88px;height:94px;object-fit:contain;object-position:50% 100%;flex:none;filter:drop-shadow(0 5px 4px rgba(20,50,90,.25))}
@@ -118,14 +139,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <div class="tools"><button class="btn sq" id="btnSound" aria-label="Sound"><svg class="ic"><use href="#i-snd"/></svg></button><button class="btn sq" id="btnMusic" aria-label="Music">♪</button><button class="btn" id="btnLang">EN</button></div>
 </div>
 <div class="rankrow" id="rankRow" role="button"><span class="rk" id="rkIcon">🥉</span><div class="rkmid"><div class="rkline"><b id="rkName"></b><span id="rkLv"></span></div><div class="xpbar"><i id="xpFill"></i></div></div><span class="fire" id="fireBox" hidden>🔥<b id="fireN"></b></span></div>
-<div class="scene" id="scene">
+<div class="scene place" id="scene">
   <div class="ground"></div>
-  <button class="bld" data-id="bakery" style="--w:388;--l:3%;--t:3%;--z:1;--d:.2s"><img class="off" src="img/bakery_off.webp" alt=""><img class="on" src="img/bakery_on.webp" alt=""><span class="tag"><svg class="ic"><use href="#i-star"/></svg><b></b></span><span class="nm"></span></button>
-  <button class="bld" data-id="library" style="--w:388;--l:54%;--t:1%;--z:1;--d:1.1s"><img class="off" src="img/library_off.webp" alt=""><img class="on" src="img/library_on.webp" alt=""><span class="tag"><svg class="ic"><use href="#i-star"/></svg><b></b></span><span class="nm"></span></button>
-  <button class="bld" data-id="garden" style="--w:411;--l:0%;--t:49%;--z:2;--d:.7s"><img class="off" src="img/garden_off.webp" alt=""><img class="on" src="img/garden_on.webp" alt=""><span class="tag"><svg class="ic"><use href="#i-star"/></svg><b></b></span><span class="nm"></span></button>
-  <button class="bld" data-id="cafe" style="--w:410;--l:52%;--t:46%;--z:2;--d:1.6s"><img class="off" src="img/cafe_off.webp" alt=""><img class="on" src="img/cafe_on.webp" alt=""><span class="tag"><svg class="ic"><use href="#i-star"/></svg><b></b></span><span class="nm"></span></button>
+  <div class="phead"><b id="plName"></b><span class="pbar"><i id="plBar"></i></span><span id="plProg"></span></div>
+  <div class="pimg" id="plImg"><img class="off" id="plOff" alt=""><img class="on" id="plOn" alt=""><div class="pemoji" id="plEmoji"></div></div>
   <div class="fxl" id="fxl"></div>
 </div>
+<div class="pmap" id="pmap"></div>
+<div class="playrow"><button class="btn task" id="plTask"></button></div>
 <div class="crow"><img class="mascot" id="mCity" src="img/mascot_happy.webp" alt=""><div class="bubble" id="bubble"></div></div>
 <div class="playrow" style="gap:10px"><button class="btn main" id="btnPlay"></button><button class="btn" id="btnCustom" hidden></button></div>
 <div class="playrow" style="gap:10px"><button class="btn rushbtn" id="btnRush"></button><button class="btn" id="btnMissions"><span data-i18n="missions"></span><i class="badge" id="msBadge" hidden></i></button></div>
@@ -162,6 +183,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .prebox button{flex:1;border:0;border-radius:14px;padding:10px 4px;background:#eef3ff;font-family:inherit;font-weight:800;font-size:13px;color:var(--ink);box-shadow:0 3px 0 #c9d3ef;line-height:1.35}
 .prebox button .pi{display:block;font-size:28px;margin-bottom:2px}.prebox button small{display:block;opacity:.7}
 .prebox button.on{background:#fff0bf;outline:3px solid #ffb347}
+.prebox button.free{background:#dff7df;outline:3px solid #46c46a}
+.prebox .pi{position:relative}.prebox .cnt{position:absolute;top:-4px;inset-inline-end:14%;font-style:normal;font-size:12px;background:#ff5a5a;color:#fff;border-radius:99px;padding:0 6px;line-height:18px}
 .bst:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #c9d3ef}
 .dbadge{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:2px 9px;vertical-align:middle;margin-inline-start:4px}
 .starrule{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin:2px 0 6px}
@@ -293,7 +316,14 @@ body.rush .starrule{font-size:14px}
   <h2 id="preTitle"></h2>
   <p id="preSub"></p>
   <div class="prebox"><button id="pre_line"></button><button id="pre_bomb"></button><button id="pre_hammer"></button></div>
+  <p id="preKeep" style="font-size:12px;margin:-6px 0 12px"></p>
   <div class="row"><button class="btn" id="preBack"></button><button class="btn main" id="preStart"></button></div>
+</div></div>
+<div class="overlay" id="rwOverlay"><div class="card">
+  <div style="font-size:56px;line-height:1">🎁</div>
+  <h2 id="rwTitle"></h2>
+  <p id="rwList" style="font-weight:800;font-size:20px;color:var(--ink)"></p>
+  <button class="btn main" id="rwOk" style="width:100%"></button>
 </div></div>
 <div class="overlay" id="livesOverlay"><div class="card">
   <div style="font-size:56px;line-height:1">💔</div>
@@ -347,7 +377,7 @@ body.rush .starrule{font-size:14px}
   <h2 data-i18n="custom" style="text-align:center"></h2><p data-i18n="customSub" style="text-align:center"></p>
   <h3 data-i18n="skinTitle"></h3><div class="swatch" id="skinList"></div>
   <h3 data-i18n="audioTitle"></h3><div class="swatch" id="audioList"></div>
-  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v64</p>
+  <p style="text-align:center;opacity:.55;font-size:.8rem;margin:10px 0 0" dir="ltr">v65</p>
   <div class="row"><button class="btn main" id="customClose" data-i18n="close"></button></div>
 </div></div>
 <div class="overlay" id="installOverlay"><div class="card" style="text-align:start">
@@ -399,9 +429,9 @@ body.rush .starrule{font-size:14px}
 </style>
 <div class="toast" id="toast"></div>
 
-<script src="core.js?v=1798700000"></script>
-<script src="levels.js?v=1798700000"></script>
-<script src="fx.js?v=1798700000"></script>
-<script src="game.js?v=1798700000"></script>
+<script src="core.js?v=1798710000"></script>
+<script src="levels.js?v=1798710000"></script>
+<script src="fx.js?v=1798710000"></script>
+<script src="game.js?v=1798710000"></script>
 </body>
 </html>

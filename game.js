@@ -188,7 +188,14 @@
   // after running out of moves: 5 more cost 25, and 5 more each time again in the same level (the in-level button stays 20)
   const CONT_BASE = 25, CONT_STEP = 5;
   const contPrice = () => CONT_BASE + CONT_STEP * ((state && state.conts) || 0);
-  const balance = () => earned() - spent() - (save.boostSpent || 0) + (save.gift || 0);
+  const balance = () => earned() - spent() - (save.boostSpent || 0) + (save.gift || 0) - (save.starsOff || 0);
+  // v67: everyone starts the town from zero, in a fixed order: places back to ruined, star balance back to 0.
+  // Stars won from here on (new levels, better results) count as usual.
+  if (!save.wv2) {
+    save.restored = {}; save.paid = {}; save.wp = {}; save.wpPaid = 0; save.houseGift = 0;
+    save.starsOff = 0; save.starsOff = Math.max(0, balance());
+    save.wv2 = 1; persist();
+  }
   const BASE_N = LEVELS.length;
   const unlocked = () => { let u = 0; while (save.best[u]) u++; return u; };
   // endless levels after the last hand-made one: a remix of levels 11-50 (mirrored, colours swapped, goals a little bigger each round)

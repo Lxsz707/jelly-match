@@ -196,6 +196,11 @@
     save.starsOff = 0; save.starsOff = Math.max(0, balance());
     save.wv2 = 1; persist();
   }
+  // v68: coins start again from 0 too, and the stock of boosters earned from the old town goes with it. Levels stay as they are.
+  if (!save.wv3) {
+    save.coins = 0; save.inv = { line: 0, bomb: 0, hammer: 0 }; save.prePick = {}; save.free = {};
+    save.wv3 = 1; persist();
+  }
   const BASE_N = LEVELS.length;
   const unlocked = () => { let u = 0; while (save.best[u]) u++; return u; };
   // endless levels after the last hand-made one: a remix of levels 11-50 (mirrored, colours swapped, goals a little bigger each round)

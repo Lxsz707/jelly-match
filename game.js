@@ -23,7 +23,7 @@
       play: (n) => 'العب · مرحلة ' + n, level: (n) => 'مرحلة ' + n,
       bakery: 'المخبز', library: 'المكتبة', cafe: 'المقهى', garden: 'الحديقة',
       win: 'ممتاز!', lose: 'خلصت الحركات', again: 'جرب مرة ثانية', next: 'التالي', toCity: 'للمدينة',
-      starsNew: (n) => (n > 0 ? 'كسبت ' + n + (n === 1 ? ' نجمة جديدة' : ' نجوم جديدة') : 'ما زدت على نتيجتك السابقة'),
+      starsNew: (n) => 'كسبت ' + n + (n === 1 ? ' نجمة ⭐' : ' نجوم ⭐'),
       loseText: 'قريب! جرب مرة ثانية.',
       start: 'المدينة خربانة. العب مراحل واجمع نجوم وأنا أرممها معك.',
       can: (n) => 'نجومك تكفي! اضغط على ' + n + ' وخله يرجع حي.',
@@ -36,7 +36,7 @@
       perk_garden: 'الحديقة تجمّل مدينتك', perk_library: 'المكتبة تعطيك ٥ عملات زيادة كل ما تفوز', perk_bakery: 'المخبز يعطيك ماسح جاهز بأول كل مرحلة', perk_cafe: 'المقهى يزيد ٢ حركة بكل مرحلة',
       sweetInfo: 'الحركات الباقية تتحول مفرقعات وتنفجر لك!',
       livesNone: 'خلصت أرواحك 💔', livesNext: (t) => 'روح جديدة بعد ' + t, livesRefill: (n) => 'عبّي الأرواح · ' + n + ' 🪙', livesWait: 'أنتظر', livesLeft: (n) => 'باقي لك ' + n + ' ❤️', livesFull: 'الأرواح كاملة ❤️', lifeBack: 'رجعت لك روح ❤️ تقدر تلعب', livesHow: 'تخسر روح بس لما تخسر مرحلة، وترجع لك روح كل دقيقتين. تحدي ٦٠ ثانية مجاني دايم.',
-      preSub: 'تبي مساعدة قبل ما تبدأ؟ اختياري', preKeep: 'اختيارك يبقى للمراحل الجاية، وتقدر تلغيه بضغطة', preHave: (n) => 'عندك ' + n, preFree: (s) => 'مجاني ⏱ ' + s, roomOf: (n, N) => 'غرفة ' + n + ' من ' + N, backTo: (p) => '↩ رجوع لـ' + p, placeDoneSay: (p) => 'تم! ' + p + ' صار يجنن ✨', taskCan: (k) => 'نجومك تكفي! اضغط «' + k + '»', taskNeed: (n, k) => 'باقي لك ' + n + ' ⭐ عشان «' + k + '». العب مراحل واجمع نجوم', taskDone: (k) => 'حلو! خلّصنا «' + k + '»', nextPlace: (p) => 'يلا نروح لـ' + p + '!', placeReward: (p) => 'خلّصت ' + p + '! هذي جائزتك', houseGift: 'خلّصت البيت كامل! هدية كبيرة لك', rwOk: 'استلم', freeFor: (ic, m) => ic + ' مجاني ' + m + ' دقيقة', tutTask: 'عندك نجوم تكفي! اضغط هنا وصلّح أول شي', pre_line: 'ماسح جاهز', pre_bomb: 'قنبلة جاهزة', pre_hammer: 'مطرقة', preStart: 'ابدأ', hammerTip: 'اضغط على أي قطعة وتنكسر، بدون ما تخسر حركة', back: 'رجوع',
+      preSub: 'تبي مساعدة قبل ما تبدأ؟ اختياري', preKeep: 'اختيارك يبقى للمراحل الجاية، وتقدر تلغيه بضغطة', preHave: (n) => 'عندك ' + n, preFree: (s) => 'مجاني ⏱ ' + s, roomOf: (n, N) => 'غرفة ' + n + ' من ' + N, roundN: (n) => 'جولة ' + n, newRound: (n) => 'خلّصت المدينة كلها! نبدأ الجولة ' + n + ' والجوائز ترجع من جديد', backTo: (p) => '↩ رجوع لـ' + p, placeDoneSay: (p) => 'تم! ' + p + ' صار يجنن ✨', taskCan: (k) => 'نجومك تكفي! اضغط «' + k + '»', taskNeed: (n, k) => 'باقي لك ' + n + ' ⭐ عشان «' + k + '». العب مراحل واجمع نجوم', taskDone: (k) => 'حلو! خلّصنا «' + k + '»', nextPlace: (p) => 'يلا نروح لـ' + p + '!', placeReward: (p) => 'خلّصت ' + p + '! هذي جائزتك', houseGift: 'خلّصت البيت كامل! هدية كبيرة لك', rwOk: 'استلم', freeFor: (ic, m) => ic + ' مجاني ' + m + ' دقيقة', tutTask: 'عندك نجوم تكفي! اضغط هنا وصلّح أول شي', pre_line: 'ماسح جاهز', pre_bomb: 'قنبلة جاهزة', pre_hammer: 'مطرقة', preStart: 'ابدأ', hammerTip: 'اضغط على أي قطعة وتنكسر، بدون ما تخسر حركة', back: 'رجوع',
       starRule: (a, b) => '٣ نجوم: يبقى لك ' + a + ' حركات أو أكثر · نجمتين: ' + b + ' أو أكثر',
       allDone: 'خلصت كل المراحل! 🎉', allDoneText: 'شكراً من قلبي على اللعب! المراحل الجاية تتولد لك بلا نهاية وكل دورة أصعب. رأيك يفرق معي، اكتب لي ملاحظاتك.',
       contOffer: (n) => 'كمّل بخمس حركات · ' + n + ' 🪙', noCoins: 'ما عندك عملات كفاية، تجيك من الفوز والهدية اليومية', coinsGot: (n) => '+' + n + ' عملة 🪙', mercy: 'مساعدة صغيرة: حركتين زيادة لهالمرحلة', bMoves: 'خمس حركات', bShuffle: 'خلط', bPower: 'عنصر مميز', noStars: 'ما عندك نجوم كفاية', noShuffle: 'ما قدرت أخلط اللوحة، ما انخصم شي',
@@ -88,7 +88,7 @@
       play: (n) => 'Play · Level ' + n, level: (n) => 'Level ' + n,
       bakery: 'Bakery', library: 'Library', cafe: 'Cafe', garden: 'Garden',
       win: 'Nice one!', lose: 'Out of moves', again: 'Try again', next: 'Next', toCity: 'To town',
-      starsNew: (n) => (n > 0 ? 'You earned ' + n + (n === 1 ? ' new star' : ' new stars') : 'No improvement on your best'),
+      starsNew: (n) => 'You earned ' + n + (n === 1 ? ' star ⭐' : ' stars ⭐'),
       loseText: 'So close! Give it another go.',
       start: 'The town is a mess. Play levels, collect stars, and we will fix it up together.',
       can: (n) => 'You have enough stars! Tap the ' + n + ' to restore it.',
@@ -101,7 +101,7 @@
       perk_garden: 'The Garden beautifies your town', perk_library: 'The Library gives you 5 extra coins every win', perk_bakery: 'The Bakery gives you a line clearer at the start of every level', perk_cafe: 'The Cafe adds 2 moves to every level',
       sweetInfo: 'Your leftover moves turn into blasters and go off!',
       livesNone: 'Out of lives 💔', livesNext: (t) => 'Next life in ' + t, livesRefill: (n) => 'Refill lives · ' + n + ' 🪙', livesWait: 'I\'ll wait', livesLeft: (n) => n + ' ❤️ left', livesFull: 'Lives full ❤️', lifeBack: 'A life is back ❤️ you can play', livesHow: 'You only lose a life when you lose a level, and one comes back every 2 minutes. The 60-second challenge is always free.',
-      preSub: 'Want some help before you start? Optional', preKeep: 'Your picks stay for the next levels. Tap to unpick', preHave: (n) => 'You have ' + n, preFree: (s) => 'Free ⏱ ' + s, roomOf: (n, N) => 'Room ' + n + ' of ' + N, backTo: (p) => '↩ Back to ' + p, placeDoneSay: (p) => 'Done! ' + p + ' looks amazing ✨', taskCan: (k) => 'You have enough stars! Tap “' + k + '”', taskNeed: (n, k) => n + ' more ⭐ for “' + k + '”. Play levels to earn stars', taskDone: (k) => 'Nice! “' + k + '” is done', nextPlace: (p) => 'On to ' + p + '!', placeReward: (p) => p + ' is finished! Here is your reward', houseGift: 'The whole house is finished! A big gift for you', rwOk: 'Collect', freeFor: (ic, m) => ic + ' free for ' + m + ' min', tutTask: 'You have enough stars! Tap here to fix the first thing', pre_line: 'Line clearer', pre_bomb: 'Bomb', pre_hammer: 'Hammer', preStart: 'Start', hammerTip: 'Tap any piece to smash it, without using a move', back: 'Back',
+      preSub: 'Want some help before you start? Optional', preKeep: 'Your picks stay for the next levels. Tap to unpick', preHave: (n) => 'You have ' + n, preFree: (s) => 'Free ⏱ ' + s, roomOf: (n, N) => 'Room ' + n + ' of ' + N, roundN: (n) => 'Round ' + n, newRound: (n) => 'You finished the whole town! Round ' + n + ' starts, and the rewards come back', backTo: (p) => '↩ Back to ' + p, placeDoneSay: (p) => 'Done! ' + p + ' looks amazing ✨', taskCan: (k) => 'You have enough stars! Tap “' + k + '”', taskNeed: (n, k) => n + ' more ⭐ for “' + k + '”. Play levels to earn stars', taskDone: (k) => 'Nice! “' + k + '” is done', nextPlace: (p) => 'On to ' + p + '!', placeReward: (p) => p + ' is finished! Here is your reward', houseGift: 'The whole house is finished! A big gift for you', rwOk: 'Collect', freeFor: (ic, m) => ic + ' free for ' + m + ' min', tutTask: 'You have enough stars! Tap here to fix the first thing', pre_line: 'Line clearer', pre_bomb: 'Bomb', pre_hammer: 'Hammer', preStart: 'Start', hammerTip: 'Tap any piece to smash it, without using a move', back: 'Back',
       starRule: (a, b) => '3 stars: ' + a + ' or more moves left · 2 stars: ' + b + ' or more',
       allDone: 'You finished every level! 🎉', allDoneText: 'Thank you so much for playing! New levels keep coming without end, each round a bit harder. Your opinion matters, please share your feedback.',
       contOffer: (n) => 'Keep going: 5 moves · ' + n + ' 🪙', noCoins: 'Not enough coins. Win levels and claim the daily gift to earn more', coinsGot: (n) => '+' + n + ' coins 🪙', mercy: 'A little help: 2 extra moves for this level', bMoves: '+5 moves', bShuffle: 'Shuffle', bPower: 'Power-up', noStars: 'Not enough stars', noShuffle: 'Could not shuffle, nothing was charged',
@@ -188,7 +188,7 @@
   // after running out of moves: 5 more cost 25, and 5 more each time again in the same level (the in-level button stays 20)
   const CONT_BASE = 25, CONT_STEP = 5;
   const contPrice = () => CONT_BASE + CONT_STEP * ((state && state.conts) || 0);
-  const balance = () => earned() - spent() - (save.boostSpent || 0) + (save.gift || 0) - (save.starsOff || 0);
+  const balance = () => earned() - spent() - (save.boostSpent || 0) + (save.gift || 0) - (save.starsOff || 0) + (save.starsX || 0);
   // v67: everyone starts the town from zero, in a fixed order: places back to ruined, star balance back to 0.
   // Stars won from here on (new levels, better results) count as usual.
   if (!save.wv2) {
@@ -361,59 +361,66 @@
       tasks: [{ c: 3, ic: '⛲', ar: 'شغّل النافورة', en: 'Turn on the fountain' }] },
     { id: 'house', ic: '🏠', img: 'house', ar: 'البيت', en: 'The House', reward: { line: 1, bomb: 1, hammer: 1, coins: 40 },
       tasks: [
-        { c: 3, ic: '🧹', ar: 'نظّف الساحة', en: 'Clear the yard', x: 50, y: 84, r: 46 },
-        { c: 3, ic: '🪟', ar: 'صلّح الشبابيك', en: 'Fix the windows', x: 36, y: 48, r: 30 },
-        { c: 3, ic: '🚪', ar: 'ركّب الباب', en: 'Fit the door', x: 62, y: 62, r: 22 },
-        { c: 4, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 68, y: 48, r: 34 },
-        { c: 4, ic: '🏚️', ar: 'صلّح السقف', en: 'Fix the roof', x: 50, y: 20, r: 48 }] },
+        { c: 4, ic: '🧹', ar: 'نظّف الساحة', en: 'Clear the yard', x: 50, y: 84, r: 46 },
+        { c: 4, ic: '🪟', ar: 'صلّح الشبابيك', en: 'Fix the windows', x: 36, y: 48, r: 30 },
+        { c: 5, ic: '🚪', ar: 'ركّب الباب', en: 'Fit the door', x: 62, y: 62, r: 22 },
+        { c: 5, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 68, y: 48, r: 34 },
+        { c: 6, ic: '🏚️', ar: 'صلّح السقف', en: 'Fix the roof', x: 50, y: 20, r: 48 }] },
     { id: 'majlis', ic: '🛋️', img: 'majlis', room: 1, ar: 'المجلس', en: 'The Majlis', reward: { hammer: 1, bomb: 1, coins: 50 },
       tasks: [
-        { c: 3, ic: '🧱', ar: 'نظّف الجدران', en: 'Clean the walls', x: 50, y: 26, r: 52 },
-        { c: 4, ic: '🪟', ar: 'صلّح الشباك', en: 'Fix the window', x: 72, y: 40, r: 26 },
-        { c: 4, ic: '🧶', ar: 'افرش الزولية', en: 'Lay the carpet', x: 50, y: 74, r: 38 },
-        { c: 5, ic: '☕', ar: 'رتّب الجلسة والدلّة', en: 'Set the cushions and coffee', x: 56, y: 56, r: 44 }] },
+        { c: 5, ic: '🧱', ar: 'نظّف الجدران', en: 'Clean the walls', x: 50, y: 26, r: 52 },
+        { c: 6, ic: '🪟', ar: 'صلّح الشباك', en: 'Fix the window', x: 72, y: 40, r: 26 },
+        { c: 6, ic: '🧶', ar: 'افرش الزولية', en: 'Lay the carpet', x: 50, y: 74, r: 38 },
+        { c: 7, ic: '☕', ar: 'رتّب الجلسة والدلّة', en: 'Set the cushions and coffee', x: 56, y: 56, r: 44 }] },
     { id: 'kitchen', ic: '🍳', img: 'kitchen', room: 2, ar: 'المطبخ', en: 'The Kitchen', reward: { line: 2, bomb: 1, coins: 50 },
       tasks: [
-        { c: 4, ic: '🔥', ar: 'صلّح الفرن', en: 'Fix the stove', x: 38, y: 62, r: 26 },
-        { c: 4, ic: '🧊', ar: 'صلّح الثلاجة', en: 'Fix the fridge', x: 56, y: 50, r: 24 },
-        { c: 5, ic: '🫙', ar: 'رتّب الرفوف', en: 'Put up the shelves', x: 30, y: 38, r: 36 },
-        { c: 5, ic: '🪑', ar: 'جهّز السفرة', en: 'Set the table', x: 72, y: 72, r: 34 }] },
+        { c: 6, ic: '🔥', ar: 'صلّح الفرن', en: 'Fix the stove', x: 38, y: 62, r: 26 },
+        { c: 7, ic: '🧊', ar: 'صلّح الثلاجة', en: 'Fix the fridge', x: 56, y: 50, r: 24 },
+        { c: 7, ic: '🫙', ar: 'رتّب الرفوف', en: 'Put up the shelves', x: 30, y: 38, r: 36 },
+        { c: 8, ic: '🪑', ar: 'جهّز السفرة', en: 'Set the table', x: 72, y: 72, r: 34 }] },
     { id: 'bedroom', ic: '🛏️', img: 'bedroom', room: 3, ar: 'غرفة النوم', en: 'The Bedroom', reward: { line: 1, hammer: 2, coins: 60 },
       tasks: [
-        { c: 4, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 50, y: 25, r: 55 },
-        { c: 5, ic: '🛏️', ar: 'جدّد السرير', en: 'Make a new bed', x: 35, y: 55, r: 32 },
-        { c: 5, ic: '🚪', ar: 'صلّح الدولاب والمراية', en: 'Fix the wardrobe and mirror', x: 72, y: 45, r: 30 },
-        { c: 6, ic: '🧶', ar: 'افرش الأرضية', en: 'Lay the floor rug', x: 55, y: 78, r: 36 }] },
+        { c: 7, ic: '🧱', ar: 'رمّم الجدران', en: 'Repair the walls', x: 50, y: 25, r: 55 },
+        { c: 8, ic: '🛏️', ar: 'جدّد السرير', en: 'Make a new bed', x: 35, y: 55, r: 32 },
+        { c: 8, ic: '🚪', ar: 'صلّح الدولاب والمراية', en: 'Fix the wardrobe and mirror', x: 72, y: 45, r: 30 },
+        { c: 9, ic: '🧶', ar: 'افرش الأرضية', en: 'Lay the floor rug', x: 55, y: 78, r: 36 }] },
     { id: 'bath', ic: '🛁', img: 'bath', room: 4, ar: 'الحمّام', en: 'The Bathroom', reward: { bomb: 2, line: 1, coins: 60 },
       tasks: [
-        { c: 4, ic: '🧼', ar: 'بدّل البلاط', en: 'Replace the tiles', x: 50, y: 28, r: 55 },
-        { c: 5, ic: '🛁', ar: 'صلّح البانيو', en: 'Fix the bathtub', x: 28, y: 55, r: 32 },
-        { c: 5, ic: '🪞', ar: 'ركّب المغسلة والمراية', en: 'Fit the sink and mirror', x: 68, y: 48, r: 28 },
-        { c: 6, ic: '🧽', ar: 'نظّف الأرضية', en: 'Clean the floor', x: 55, y: 78, r: 36 }] },
+        { c: 8, ic: '🧼', ar: 'بدّل البلاط', en: 'Replace the tiles', x: 50, y: 28, r: 55 },
+        { c: 9, ic: '🛁', ar: 'صلّح البانيو', en: 'Fix the bathtub', x: 28, y: 55, r: 32 },
+        { c: 9, ic: '🪞', ar: 'ركّب المغسلة والمراية', en: 'Fit the sink and mirror', x: 68, y: 48, r: 28 },
+        { c: 10, ic: '🧽', ar: 'نظّف الأرضية', en: 'Clean the floor', x: 55, y: 78, r: 36 }] },
     { id: 'kids', ic: '🧸', img: 'kids', room: 5, ar: 'غرفة الأطفال', en: 'The Kids Room', reward: { hammer: 2, bomb: 1, coins: 70 },
       tasks: [
-        { c: 5, ic: '🎨', ar: 'لوّن الجدران', en: 'Paint the walls', x: 40, y: 28, r: 48 },
-        { c: 5, ic: '🧸', ar: 'رتّب الألعاب', en: 'Tidy the toys', x: 55, y: 50, r: 32 },
-        { c: 6, ic: '⛺', ar: 'نصّب الخيمة', en: 'Put up the tent', x: 78, y: 60, r: 26 },
-        { c: 6, ic: '🚗', ar: 'صلّح سرير السيارة', en: 'Fix the car bed', x: 35, y: 70, r: 38 }] },
+        { c: 9, ic: '🎨', ar: 'لوّن الجدران', en: 'Paint the walls', x: 40, y: 28, r: 48 },
+        { c: 10, ic: '🧸', ar: 'رتّب الألعاب', en: 'Tidy the toys', x: 55, y: 50, r: 32 },
+        { c: 10, ic: '⛺', ar: 'نصّب الخيمة', en: 'Put up the tent', x: 78, y: 60, r: 26 },
+        { c: 12, ic: '🚗', ar: 'صلّح سرير السيارة', en: 'Fix the car bed', x: 35, y: 70, r: 38 }] },
     { id: 'roof', ic: '🌙', img: 'roof', room: 6, ar: 'السطح', en: 'The Rooftop', reward: { line: 2, bomb: 2, hammer: 1, coins: 80 },
       tasks: [
-        { c: 5, ic: '⛱️', ar: 'ركّب المظلة', en: 'Put up the canopy', x: 42, y: 25, r: 40 },
-        { c: 6, ic: '🛋️', ar: 'رتّب الجلسة', en: 'Set up the seating', x: 45, y: 45, r: 32 },
-        { c: 6, ic: '🪴', ar: 'ازرع وعلّق الأنوار', en: 'Plants and lights', x: 70, y: 50, r: 34 },
-        { c: 7, ic: '🧱', ar: 'رمّم الجدار والأرضية', en: 'Repair the wall and floor', x: 45, y: 80, r: 42 }] },
-    { id: 'bakery', ic: '🥐', img: 'bakery', legacy: 'bakery', ar: 'المخبز', en: 'The Bakery', tasks: [{ c: 8, ic: '🥐', ar: 'افتح المخبز', en: 'Open the bakery' }] },
-    { id: 'cafe', ic: '☕', img: 'cafe', legacy: 'cafe', ar: 'المقهى', en: 'The Cafe', tasks: [{ c: 12, ic: '☕', ar: 'افتح المقهى', en: 'Open the cafe' }] },
-    { id: 'library', ic: '📚', img: 'library', legacy: 'library', ar: 'المكتبة', en: 'The Library', tasks: [{ c: 16, ic: '📚', ar: 'افتح المكتبة', en: 'Open the library' }] }
+        { c: 10, ic: '⛱️', ar: 'ركّب المظلة', en: 'Put up the canopy', x: 42, y: 25, r: 40 },
+        { c: 12, ic: '🛋️', ar: 'رتّب الجلسة', en: 'Set up the seating', x: 45, y: 45, r: 32 },
+        { c: 12, ic: '🪴', ar: 'ازرع وعلّق الأنوار', en: 'Plants and lights', x: 70, y: 50, r: 34 },
+        { c: 14, ic: '🧱', ar: 'رمّم الجدار والأرضية', en: 'Repair the wall and floor', x: 45, y: 80, r: 42 }] },
+    { id: 'bakery', ic: '🥐', img: 'bakery', legacy: 'bakery', ar: 'المخبز', en: 'The Bakery', reward: { line: 2, coins: 60 }, tasks: [{ c: 25, ic: '🥐', ar: 'افتح المخبز', en: 'Open the bakery' }] },
+    { id: 'cafe', ic: '☕', img: 'cafe', legacy: 'cafe', ar: 'المقهى', en: 'The Cafe', reward: { bomb: 2, hammer: 1, coins: 80 }, tasks: [{ c: 35, ic: '☕', ar: 'افتح المقهى', en: 'Open the cafe' }] },
+    { id: 'library', ic: '📚', img: 'library', legacy: 'library', ar: 'المكتبة', en: 'The Library', reward: { line: 3, bomb: 3, hammer: 3, coins: 200 }, tasks: [{ c: 200, ic: '📚', ar: 'افتح المكتبة', en: 'Open the library' }] }
   ];
   const HOUSE_ROOMS = 6;
   save.wp = save.wp || {};
   const nm = (o) => o[save.lang] || o.ar;
-  const doneN = (p) => (p.legacy ? (save.restored[p.legacy] ? 1 : 0) : Math.min(p.tasks.length, save.wp[p.id] || 0));
+  // v69: one fixed path, no picking. The fountain is done once; after the last place the path starts again
+  // (round 2, 3, ...) from the house, ruined again, and every place finished pays its reward again.
+  save.round = save.round || 0;
+  PLACES.forEach((p) => { if (p.legacy && save.restored[p.legacy] && save.wp[p.id] === undefined && !save.round) save.wp[p.id] = 1; });
+  const inRound = (p) => !(save.round && p.id === 'fountain');
+  const doneN = (p) => (inRound(p) ? Math.min(p.tasks.length, save.wp[p.id] || 0) : p.tasks.length);
   const placeDone = (p) => doneN(p) >= p.tasks.length;
+  const nextRound = () => { save.round++; PLACES.forEach((p) => { if (p.id !== 'fountain') save.wp[p.id] = 0; }); };
+  if (PLACES.every(placeDone)) { nextRound(); persist(); }
   const curPlace = () => PLACES.findIndex((p) => !placeDone(p));
-  let viewIdx = -1; // which place the city shows (-1: the one being worked on)
-  const shownIdx = () => { const c = curPlace(); if (viewIdx >= 0 && (viewIdx <= c || c < 0 || placeDone(PLACES[viewIdx]))) return viewIdx; return c < 0 ? PLACES.length - 1 : c; };
+  let viewIdx = -1;
+  const shownIdx = () => { const c = curPlace(); return viewIdx >= 0 ? viewIdx : (c < 0 ? PLACES.length - 1 : c); };
 
   function revealMask(p, n, grow) {
     // each finished task uncovers its part of the fixed-up picture; all done = the whole picture
@@ -439,7 +446,7 @@
     box.classList.toggle('done', n >= p.tasks.length);
     if (p.tasks.length === 1) { setMask(on, 'none'); on.style.opacity = n ? 1 : 0; }
     else { on.style.opacity = 1; if (!anim) setMask(on, revealMask(p, n)); }
-    $('plName').textContent = p.ic + ' ' + nm(p) + (p.room ? ' · ' + L().roomOf(p.room, HOUSE_ROOMS) : '');
+    $('plName').textContent = p.ic + ' ' + nm(p) + (p.room ? ' · ' + L().roomOf(p.room, HOUSE_ROOMS) : '') + (save.round ? ' · ' + L().roundN(save.round + 1) : '');
     $('plProg').textContent = n + '/' + p.tasks.length;
     $('plBar').style.width = (100 * n) / p.tasks.length + '%';
   }
@@ -453,10 +460,7 @@
     };
     requestAnimationFrame(step);
   }
-  function renderMap() {
-    const c = curPlace(), si = shownIdx();
-    $('pmap').innerHTML = PLACES.map((p, i) => { const lock = c >= 0 && i > c && !placeDone(p); return '<button class="pdot' + (placeDone(p) ? ' ok' : '') + (i === c ? ' cur' : '') + (i === si ? ' sel' : '') + (lock ? ' lock' : '') + '" data-i="' + i + '" aria-label="' + nm(p) + '">' + (lock ? '🔒' : p.ic) + '</button>'; }).join('');
-  }
+  function renderMap() { const m = $('pmap'); m.innerHTML = ''; m.style.display = 'none'; }
   function renderCity() {
     const t = L(), bal = balance();
     $('bal').textContent = bal; renderCoins(); renderLives();
@@ -505,15 +509,17 @@
     if (shownIdx() !== c) { viewIdx = -1; renderCity(); return; }
     const p = PLACES[c], k = p.tasks[doneN(p)];
     if (balance() < k.c) { say(t.taskNeed(k.c - balance(), nm(k))); face($('mCity'), 'sad', 1500); hop($('mCity')); return; }
-    if (p.legacy) { save.restored[p.legacy] = true; save.paid[p.legacy] = k.c; }
-    else { save.wp[p.id] = doneN(p) + 1; save.wpPaid = (save.wpPaid || 0) + k.c; }
+    if (p.legacy && !save.restored[p.legacy]) { save.restored[p.legacy] = true; if (save.paid[p.legacy] === undefined) save.paid[p.legacy] = 0; }
+    save.wp[p.id] = doneN(p) + 1; save.wpPaid = (save.wpPaid || 0) + k.c;
     const finished = placeDone(p);
     let houseDone = false;
     if (finished && p.reward) giveReward(p.reward);
     if (finished && p.room) {
       const rooms = PLACES.filter((q) => q.room && placeDone(q)).length;
-      if (rooms >= HOUSE_ROOMS && !save.houseGift) { save.houseGift = 1; houseDone = true; giveReward(HOUSE_GIFT); }
+      if (rooms >= HOUSE_ROOMS && (save.houseGift || 0) <= save.round) { save.houseGift = save.round + 1; houseDone = true; giveReward(HOUSE_GIFT); }
     }
+    let newRound = false;
+    if (finished && curPlace() < 0) { nextRound(); newRound = true; }
     persist();
     sfx.build(); sparkle($('plImg'), 26);
     paintPlace(c, true); growReveal(c);
@@ -524,11 +530,11 @@
     if (!finished) { say(t.taskDone(nm(k))); return; }
     confetti(40);
     say(t.placeDoneSay(nm(p)) + (p.legacy && t['perk_' + p.legacy] ? ' ' + t['perk_' + p.legacy] : ''));
-    viewIdx = c; renderCity();
+    viewIdx = c; paintPlace(c); $('plProg').textContent = p.tasks.length + '/' + p.tasks.length; $('plBar').style.width = '100%'; $('plImg').classList.add('done'); setMask($('plOn'), 'none'); $('plOn').style.opacity = 1; $('plTask').hidden = true;
     const next = () => setTimeout(() => {
       viewIdx = -1; const n = curPlace();
       const sc = $('scene'); sc.classList.remove('slide'); void sc.offsetWidth; sc.classList.add('slide');
-      renderCity(); if (n >= 0) say(t.nextPlace(nm(PLACES[n])));
+      renderCity(); if (n >= 0) say(newRound ? t.newRound(save.round + 1) : t.nextPlace(nm(PLACES[n])));
     }, 1400);
     const after = () => { if (houseDone) showReward(t.houseGift, HOUSE_GIFT, next); else next(); };
     if (p.reward) setTimeout(() => showReward(t.placeReward(nm(p)), p.reward, after), 1100); else after();
@@ -1524,6 +1530,7 @@
     let gain = 0, coinGain = 0;
     if (win) {
       if (stars > prev) { gain = stars - prev; save.best[state.idx] = stars; }
+      save.starsX = (save.starsX || 0) + stars - gain; gain = stars; // v69: every win pays all its stars
       coinGain = COIN_WIN + (stars === 3 ? COIN_3STAR : 0) + (save.restored.library ? 5 : 0); save.coins = coins() + coinGain;
       save.stats.won++; lvStat(state.idx).w++;
       save.cur = state.idx + 1;
@@ -1568,7 +1575,7 @@
 
   /* ---------------- buttons ---------------- */
   $('plTask').addEventListener('click', onTask);
-  $('pmap').addEventListener('click', (e) => { const b = e.target.closest('.pdot'); if (!b || b.classList.contains('lock')) return; const i = +b.dataset.i; viewIdx = i === curPlace() ? -1 : i; renderCity(); });
+  
   $('btnPlay').addEventListener('click', () => playLevel(save.cur));
 
   /* ---------------- pause ---------------- */
